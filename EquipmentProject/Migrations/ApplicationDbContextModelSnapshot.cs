@@ -52,7 +52,7 @@ namespace EquipmentProject.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Categories");
+                    b.ToTable("Categories", (string)null);
                 });
 
             modelBuilder.Entity("EquipmentProject.Models.Contact", b =>
@@ -89,7 +89,7 @@ namespace EquipmentProject.Migrations
 
                     b.HasIndex("SiteSettingsId");
 
-                    b.ToTable("Contacts");
+                    b.ToTable("Contacts", (string)null);
 
                     b.HasData(
                         new
@@ -130,7 +130,7 @@ namespace EquipmentProject.Migrations
 
                     b.HasIndex("SiteSettingsId");
 
-                    b.ToTable("Images");
+                    b.ToTable("Images", (string)null);
                 });
 
             modelBuilder.Entity("EquipmentProject.Models.Product", b =>
@@ -184,7 +184,7 @@ namespace EquipmentProject.Migrations
 
                     b.HasIndex("SubcategoryId");
 
-                    b.ToTable("Products");
+                    b.ToTable("Products", (string)null);
                 });
 
             modelBuilder.Entity("EquipmentProject.Models.SiteSettings", b =>
@@ -242,7 +242,7 @@ namespace EquipmentProject.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("SiteSettings");
+                    b.ToTable("SiteSettings", (string)null);
 
                     b.HasData(
                         new
@@ -298,7 +298,7 @@ namespace EquipmentProject.Migrations
 
                     b.HasIndex("CategoriesId");
 
-                    b.ToTable("Subcategories");
+                    b.ToTable("Subcategories", (string)null);
                 });
 
             modelBuilder.Entity("EquipmentProject.Models.TechnicalCharacteristic", b =>
@@ -324,7 +324,7 @@ namespace EquipmentProject.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("TechnicalCharacteristics");
+                    b.ToTable("TechnicalCharacteristics", (string)null);
                 });
 
             modelBuilder.Entity("EquipmentProject.Models.WhyWe", b =>
@@ -359,7 +359,7 @@ namespace EquipmentProject.Migrations
 
                     b.HasIndex("SiteSettingsId");
 
-                    b.ToTable("WhyWe");
+                    b.ToTable("WhyWe", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityPasskeyData", b =>
@@ -397,7 +397,7 @@ namespace EquipmentProject.Migrations
                     b.PrimitiveCollection<string>("Transports")
                         .HasColumnType("nvarchar(max)");
 
-                    b.ToTable("IdentityPasskeyData");
+                    b.ToTable("IdentityPasskeyData", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>

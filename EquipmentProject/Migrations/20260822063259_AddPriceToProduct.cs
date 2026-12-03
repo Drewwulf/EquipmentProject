@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace EquipmentProject.Migrations
 {
     /// <inheritdoc />
-    public partial class deployMigration : Migration
+    public partial class AddPriceToProduct : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -57,60 +57,15 @@ namespace EquipmentProject.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ProductName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    SubcategoryId = table.Column<int>(type: "int", nullable: false),
                     ShortDescription = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
-                    ImgPath = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Order = table.Column<int>(type: "int", nullable: false),
-                    SubCategoryID = table.Column<int>(type: "int", nullable: false)
+                    ImgPath = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Order = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Categories", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "IdentityPasskeyData",
-                columns: table => new
-                {
-                    PublicKey = table.Column<byte[]>(type: "varbinary(max)", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    CreatedAt = table.Column<DateTimeOffset>(type: "datetimeoffset", nullable: false),
-                    SignCount = table.Column<long>(type: "bigint", nullable: false),
-                    Transports = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    IsUserVerified = table.Column<bool>(type: "bit", nullable: false),
-                    IsBackupEligible = table.Column<bool>(type: "bit", nullable: false),
-                    IsBackedUp = table.Column<bool>(type: "bit", nullable: false),
-                    AttestationObject = table.Column<byte[]>(type: "varbinary(max)", nullable: false),
-                    ClientDataJson = table.Column<byte[]>(type: "varbinary(max)", nullable: false)
-                },
-                constraints: table =>
-                {
-                });
-
-            migrationBuilder.CreateTable(
-                name: "SiteSettings",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    ShopName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ShopDesc = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    HeaderInfo = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    SubHeaderInfo = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    SocialFacebook = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    SocialInstagram = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    SocialTelegram = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    SocialTikTok = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    SocialYouTube = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    SocialWhatsApp = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    SocialViber = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ImgPath = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ImgPathForLogo = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    ImgPathForHeader = table.Column<string>(type: "nvarchar(max)", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_SiteSettings", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -245,53 +200,6 @@ namespace EquipmentProject.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Contacts",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    Address = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Schedule = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    SiteSettingsId = table.Column<int>(type: "int", nullable: false),
-                    isdeleted = table.Column<bool>(type: "bit", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Contacts", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Contacts_SiteSettings_SiteSettingsId",
-                        column: x => x.SiteSettingsId,
-                        principalTable: "SiteSettings",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "WhyWe",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    header = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    subheader = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ImgPath = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    isDeleted = table.Column<bool>(type: "bit", nullable: false),
-                    sitesettingId = table.Column<int>(type: "int", nullable: false),
-                    SiteSettingsId = table.Column<int>(type: "int", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_WhyWe", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_WhyWe_SiteSettings_SiteSettingsId",
-                        column: x => x.SiteSettingsId,
-                        principalTable: "SiteSettings",
-                        principalColumn: "Id");
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Products",
                 columns: table => new
                 {
@@ -300,11 +208,10 @@ namespace EquipmentProject.Migrations
                     ProductName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Articul = table.Column<int>(type: "int", nullable: false),
                     Price = table.Column<int>(type: "int", nullable: false),
-                    CategoryId = table.Column<int>(type: "int", nullable: true),
-                    SubcategoryId = table.Column<int>(type: "int", nullable: true),
+                    CategoryId = table.Column<int>(type: "int", nullable: false),
+                    SubcategoryId = table.Column<int>(type: "int", nullable: false),
                     ShortDescription = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    FullDescription = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    YouTubeVideo = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    FullDescription = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     IsNew = table.Column<bool>(type: "bit", nullable: false),
                     IsRecomended = table.Column<bool>(type: "bit", nullable: false),
                     IsDeleted = table.Column<bool>(type: "bit", nullable: false),
@@ -317,33 +224,8 @@ namespace EquipmentProject.Migrations
                         name: "FK_Products_Subcategories_SubcategoryId",
                         column: x => x.SubcategoryId,
                         principalTable: "Subcategories",
-                        principalColumn: "Id");
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Images",
-                columns: table => new
-                {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    ImgPath = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    SiteSettingsId = table.Column<int>(type: "int", nullable: true),
-                    ProductId = table.Column<int>(type: "int", nullable: true),
-                    IsDeleted = table.Column<bool>(type: "bit", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Images", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Images_Products_ProductId",
-                        column: x => x.ProductId,
-                        principalTable: "Products",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_Images_SiteSettings_SiteSettingsId",
-                        column: x => x.SiteSettingsId,
-                        principalTable: "SiteSettings",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -366,16 +248,6 @@ namespace EquipmentProject.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
-
-            migrationBuilder.InsertData(
-                table: "SiteSettings",
-                columns: new[] { "Id", "HeaderInfo", "ImgPath", "ImgPathForHeader", "ImgPathForLogo", "ShopDesc", "ShopName", "SocialFacebook", "SocialInstagram", "SocialTelegram", "SocialTikTok", "SocialViber", "SocialWhatsApp", "SocialYouTube", "SubHeaderInfo" },
-                values: new object[] { 1, "Header Info", null, null, null, "Shop Description", "shop", "", "", "", "", "", "", "", "SubHeader Info" });
-
-            migrationBuilder.InsertData(
-                table: "Contacts",
-                columns: new[] { "Id", "Address", "Email", "PhoneNumber", "Schedule", "SiteSettingsId", "isdeleted" },
-                values: new object[] { 1, "Adress", "Compane@company.com", "+380123456789", "Schedule", 1, false });
 
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
@@ -417,21 +289,6 @@ namespace EquipmentProject.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Contacts_SiteSettingsId",
-                table: "Contacts",
-                column: "SiteSettingsId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Images_ProductId",
-                table: "Images",
-                column: "ProductId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Images_SiteSettingsId",
-                table: "Images",
-                column: "SiteSettingsId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Products_SubcategoryId",
                 table: "Products",
                 column: "SubcategoryId");
@@ -445,11 +302,6 @@ namespace EquipmentProject.Migrations
                 name: "IX_TechnicalCharacteristics_ProductId",
                 table: "TechnicalCharacteristics",
                 column: "ProductId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_WhyWe_SiteSettingsId",
-                table: "WhyWe",
-                column: "SiteSettingsId");
         }
 
         /// <inheritdoc />
@@ -471,19 +323,7 @@ namespace EquipmentProject.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
-                name: "Contacts");
-
-            migrationBuilder.DropTable(
-                name: "IdentityPasskeyData");
-
-            migrationBuilder.DropTable(
-                name: "Images");
-
-            migrationBuilder.DropTable(
                 name: "TechnicalCharacteristics");
-
-            migrationBuilder.DropTable(
-                name: "WhyWe");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
@@ -493,9 +333,6 @@ namespace EquipmentProject.Migrations
 
             migrationBuilder.DropTable(
                 name: "Products");
-
-            migrationBuilder.DropTable(
-                name: "SiteSettings");
 
             migrationBuilder.DropTable(
                 name: "Subcategories");
