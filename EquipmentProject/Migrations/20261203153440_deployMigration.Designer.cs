@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace EquipmentProject.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261117112235_EquipmentUpdate")]
-    partial class EquipmentUpdate
+    [Migration("20261203153440_deployMigration")]
+    partial class deployMigration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
