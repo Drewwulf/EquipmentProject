@@ -1,3 +1,17 @@
+/* Кольори адмінських форм та категорій під'єднані до ColorSettings. */
+:root {
+    --adm-bg: var(--c-main, var(--adm-secondary));
+    --adm-section: var(--c-page-category, #f1c44e);
+    --adm-card: var(--c-page-product, #f8eec7);
+    --adm-input: var(--c-page-nproduct, #f8eec7);
+    --adm-input-focus: var(--c-page-fyproduct, #ffe896);
+    --adm-primary: var(--c-main-button, var(--adm-primary));
+    --adm-secondary: var(--c-second-button, var(--adm-secondary));
+    --adm-text: var(--c-text, #1b0f0d);
+    --adm-muted: var(--c-text, #718096);
+    --adm-border: var(--c-text, #dce2eb);
+}
+body{background-color:var(--adm-bg)!important}
 html {
     font-size: 14px;
 }
@@ -9,7 +23,7 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem var(--adm-primary);
 }
 
 html {
@@ -37,7 +51,7 @@ html {
     margin: 0 auto;
     padding: 25px 14px 70px;
     box-sizing: border-box;
-    color: #f2f5fa;
+    color: var(--adm-text);
     font-family: Arial, sans-serif;
 }
 
@@ -50,7 +64,7 @@ html {
     margin: 0 0 22px;
     font-size: 22px;
     font-weight: 600;
-    color: #f1f3f7;
+    color: var(--adm-text);
 }
 
 
@@ -63,15 +77,15 @@ html {
     box-sizing: border-box;
     padding: 22px 20px;
     margin-bottom: 20px;
-    border: 1px solid #26354c;
-    background-color: #0c1423;
+    border: 1px solid var(--adm-border);
+    background-color: var(--adm-section);
 }
 
 
     .product-section h3 {
         margin: 0 0 20px;
         font-size: 14px;
-        color: #1b0f0d;
+        color: var(--adm-text);
     }
 
 
@@ -90,7 +104,7 @@ html {
     .product-field label {
         margin-bottom: 8px;
         font-size: 11px;
-        color: #9bb0cc;
+        color: var(--adm-muted);
     }
 
 
@@ -105,8 +119,8 @@ html {
         box-sizing: border-box;
         border: 1px solid transparent;
         outline: none;
-        background-color: #202f47;
-        color: #f3f6fa;
+        background-color: var(--adm-input);
+        color: var(--adm-text);
         font-family: Arial, sans-serif;
         font-size: 13px;
         transition: all 0.15s ease;
@@ -138,7 +152,7 @@ html {
 
     .product-field input::placeholder,
     .product-field textarea::placeholder {
-        color: #7890ad;
+        color: var(--adm-muted);
         opacity: 1;
     }
 
@@ -150,8 +164,8 @@ html {
     .product-field input:focus,
     .product-field select:focus,
     .product-field textarea:focus {
-        border-color: #315a91;
-        background-color: #23344f;
+        border-color: var(--adm-primary);
+        background-color: var(--adm-input-focus);
     }
 
 
@@ -193,7 +207,7 @@ html {
     align-items: center;
     gap: 7px;
     cursor: pointer;
-    color: #f1f3f7;
+    color: var(--adm-text);
     font-size: 12px;
 }
 
@@ -203,7 +217,7 @@ html {
         height: 13px;
         margin: 0;
         cursor: pointer;
-        accent-color: #4285f4;
+        accent-color: var(--adm-primary);
     }
 
 
@@ -227,7 +241,7 @@ html {
     .image-block > label:first-child {
         margin-bottom: 8px;
         font-size: 11px;
-        color: #9bb0cc;
+        color: var(--adm-muted);
     }
 
 
@@ -242,9 +256,9 @@ html {
     height: 34px;
     padding: 0 13px;
     box-sizing: border-box;
-    border: 1px solid #2d3d56;
+    border: 1px solid var(--adm-border);
     background-color: transparent;
-    color: #e5eaf1;
+    color: var(--adm-text);
     font-size: 12px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -258,8 +272,8 @@ html {
 
 
     .outline-button:hover {
-        background-color: #172337;
-        border-color: #466383;
+        background-color: var(--adm-card);
+        border-color: var(--adm-primary);
     }
 
 
@@ -292,9 +306,9 @@ html {
 .add-button {
     height: 28px;
     padding: 0 10px;
-    border: 1px solid #2d3d56;
+    border: 1px solid var(--adm-border);
     background-color: transparent;
-    color: #e5eaf1;
+    color: var(--adm-text);
     font-size: 12px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -302,8 +316,8 @@ html {
 
 
     .add-button:hover {
-        background-color: #172337;
-        border-color: #466383;
+        background-color: var(--adm-card);
+        border-color: var(--adm-primary);
     }
 
 
@@ -314,7 +328,7 @@ html {
 .empty-specifications {
     margin: 15px 0 0;
     font-size: 11px;
-    color: #8da2be;
+    color: var(--adm-muted);
 }
 
 
@@ -335,15 +349,15 @@ html {
     padding: 0 10px;
     border: 1px solid transparent;
     outline: none;
-    background-color: #202f47;
-    color: #f3f6fa;
+    background-color: var(--adm-input);
+    color: var(--adm-text);
     font-size: 12px;
 }
 
 
     .specification-input:focus {
-        border-color: #315a91;
-        background-color: #23344f;
+        border-color: var(--adm-primary);
+        background-color: var(--adm-input-focus);
     }
 
 
@@ -355,7 +369,7 @@ html {
     height: 32px;
     border: 1px solid #3a465a;
     background-color: transparent;
-    color: #b8c3d1;
+    color: var(--adm-muted);
     font-size: 18px;
     cursor: pointer;
     transition: 0.15s;
@@ -363,9 +377,9 @@ html {
 
 
     .delete-specification:hover {
-        background-color: #30202a;
-        border-color: #6d3a48;
-        color: #ffffff;
+        background-color: var(--adm-card);
+        border-color: var(--adm-primary);
+        color: var(--adm-secondary);
     }
 
 
@@ -378,7 +392,7 @@ html {
     align-items: center;
     gap: 9px;
     padding-top: 12px;
-    border-top: 1px solid #26354c;
+    border-top: 1px solid var(--adm-border);
 }
 
 
@@ -393,9 +407,9 @@ html {
     gap: 6px;
     height: 34px;
     padding: 0 20px;
-    border: 1px solid #315eaa;
-    background-color: #1d4b9b;
-    color: #ffffff;
+    border: 1px solid var(--adm-primary);
+    background-color: var(--adm-primary);
+    color: var(--adm-secondary);
     font-size: 12px;
     cursor: pointer;
     transition: 0.15s ease;
@@ -403,8 +417,8 @@ html {
 
 
     .save-button:hover {
-        background-color: #255bb7;
-        border-color: #3c72ca;
+        background-color: var(--adm-primary);
+        border-color: var(--adm-primary);
     }
 
 
@@ -415,9 +429,9 @@ html {
 .cancel-button {
     height: 34px;
     padding: 0 20px;
-    border: 1px solid #26354c;
+    border: 1px solid var(--adm-border);
     background-color: transparent;
-    color: #d8dee8;
+    color: var(--adm-text);
     font-size: 12px;
     cursor: pointer;
     transition: 0.15s ease;
@@ -425,8 +439,8 @@ html {
 
 
     .cancel-button:hover {
-        background-color: #121d2e;
-        border-color: #344760;
+        background-color: var(--adm-card);
+        border-color: var(--adm-border);
     }
 
 
@@ -479,7 +493,7 @@ html {
     margin: 0 auto;
     padding: 25px 14px 70px;
     box-sizing: border-box;
-    color: #f2f5fa;
+    color: var(--adm-text);
     font-family: Arial, sans-serif;
 }
 
@@ -488,7 +502,7 @@ html {
     margin: 0 0 22px;
     font-size: 22px;
     font-weight: 600;
-    color: #1b0f0d;
+    color: var(--adm-text);
 }
 
 
@@ -501,16 +515,15 @@ html {
     padding: 22px 20px;
     margin-bottom: 20px;
     border-radius: 20px;
-    border:0;
-    background-color: #f1c44e;
+    border: 0;
+    background-color: var(--adm-section);
 }
 
 
     .product-section h3 {
         margin: 0 0 20px;
         font-size: 17px;
-        
-        color: #1b0f0d;
+        color: var(--adm-text);
     }
 
 
@@ -528,7 +541,7 @@ html {
     .product-field label {
         margin-bottom: 8px;
         font-size: 14px;
-        color: #1b0f0d;
+        color: var(--adm-text);
     }
 
 
@@ -542,8 +555,8 @@ html {
         box-sizing: border-box;
         border: 1px solid transparent;
         outline: none;
-        background-color: #f8eec7;
-        color: #1b0f0d;
+        background-color: var(--adm-card);
+        color: var(--adm-text);
         font-family: Arial, sans-serif;
         font-size: 13px;
         transition: all 0.15s ease;
@@ -576,7 +589,7 @@ html {
 
     .product-field input::placeholder,
     .product-field textarea::placeholder {
-        color: #1b0f0d;
+        color: var(--adm-text);
         opacity: 0.8;
     }
 
@@ -587,8 +600,8 @@ html {
     .product-field input:focus,
     .product-field select:focus,
     .product-field textarea:focus {
-        border-color: #315a91;
-        background-color: #ffe896;
+        border-color: var(--adm-primary);
+        background-color: var(--adm-input-focus);
     }
 
 
@@ -627,7 +640,7 @@ html {
     align-items: center;
     gap: 7px;
     cursor: pointer;
-    color: #f1f3f7;
+    color: var(--adm-text);
     font-size: 12px;
 }
 
@@ -637,7 +650,7 @@ html {
         height: 13px;
         margin: 0;
         cursor: pointer;
-        accent-color: #4285f4;
+        accent-color: var(--adm-primary);
     }
 
 
@@ -660,7 +673,7 @@ html {
     .image-block > label:first-child {
         margin-bottom: 8px;
         font-size: 14px;
-        color: #1b0f0d;
+        color: var(--adm-text);
     }
 
 
@@ -675,9 +688,9 @@ html {
     padding: 0 13px;
     box-sizing: border-box;
     border-radius: 10px;
-    border:0;
-    background-color: #e77713;
-    color: #1b0f0d;
+    border: 0;
+    background-color: var(--adm-primary);
+    color: var(--adm-text);
     font-size: 12px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -691,8 +704,8 @@ html {
 
 
     .outline-button:hover {
-        background-color: #a6540c;
-        border-color: #466383;
+        background-color: var(--adm-primary);
+        border-color: var(--adm-primary);
     }
 
 
@@ -724,9 +737,9 @@ html {
     height: 28px;
     padding: 0 10px;
     border: 0;
-    border-radius:10px;
-    background-color: #e77713;
-    color: #1b0f0d;
+    border-radius: 10px;
+    background-color: var(--adm-primary);
+    color: var(--adm-text);
     font-size: 14px;
     cursor: pointer;
     transition: all 0.15s ease;
@@ -734,8 +747,8 @@ html {
 
 
     .add-button:hover {
-        background-color: #a6540c;
-        border-color: #466383;
+        background-color: var(--adm-primary);
+        border-color: var(--adm-primary);
     }
 
 
@@ -745,7 +758,7 @@ html {
 .empty-specifications {
     margin: 15px 0 0;
     font-size: 13px;
-    color: #1b0f0d;
+    color: var(--adm-text);
 }
 
 
@@ -765,15 +778,15 @@ html {
     padding: 0 10px;
     border: 1px solid transparent;
     outline: none;
-    background-color: #e77713;
-    color: #1b0f0d;
+    background-color: var(--adm-primary);
+    color: var(--adm-text);
     font-size: 12px;
 }
 
 
     .specification-input:focus {
-        border-color: #315a91;
-        background-color: #f8eec7;
+        border-color: var(--adm-primary);
+        background-color: var(--adm-card);
     }
 
 
@@ -782,22 +795,21 @@ html {
 
 .delete-specification {
     height: 42px;
-    width: 42px!important;
-    background-color: #e77713;
-    color: #1b0f0d;
+    width: 42px !important;
+    background-color: var(--adm-primary);
+    color: var(--adm-text);
     font-size: 20px;
     cursor: pointer;
     transition: 0.15s;
     text-decoration: none;
-    padding:3px 50px ;
-    border-radius:9px;
-    border:0!important;
+    padding: 3px 50px;
+    border-radius: 9px;
+    border: 0 !important;
 }
 
     .delete-specification:hover {
-        background-color: #a6540c!important;
-       
-        color: #1b0f0d;
+        background-color: var(--adm-primary) !important;
+        color: var(--adm-text);
     }
 
 
@@ -809,7 +821,7 @@ html {
     align-items: center;
     gap: 9px;
     padding-top: 12px;
-    border-top: 1px solid #26354c;
+    border-top: 1px solid var(--adm-border);
 }
 
 
@@ -825,8 +837,8 @@ html {
     padding: 0 20px;
     border-radius: 10px;
     border: 0;
-    background-color: #e77713;
-    color: #1b0f0d;
+    background-color: var(--adm-primary);
+    color: var(--adm-text);
     font-size: 12px;
     cursor: pointer;
     transition: 0.15s ease;
@@ -834,8 +846,8 @@ html {
 
 
     .save-button:hover {
-        background-color: #a6540c;
-        border-color: #3c72ca;
+        background-color: var(--adm-primary);
+        border-color: var(--adm-primary);
     }
 
 
@@ -845,10 +857,10 @@ html {
 .cancel-button {
     height: 34px;
     padding: 0 20px;
-    border-radius:10px;
-    border:0;
-    background-color: #e77713;
-    color: #1b0f0d;
+    border-radius: 10px;
+    border: 0;
+    background-color: var(--adm-primary);
+    color: var(--adm-text);
     font-size: 12px;
     cursor: pointer;
     transition: 0.15s ease;
@@ -856,8 +868,8 @@ html {
 
 
     .cancel-button:hover {
-        background-color: #a6540c;
-        border-color: #344760;
+        background-color: var(--adm-primary);
+        border-color: var(--adm-border);
     }
 
 
@@ -920,13 +932,13 @@ html {
         box-sizing: border-box;
         margin-top: 12px;
         padding: 12px 16px;
-        background-color: #f1c44e;
+        background-color: var(--adm-section);
         border-radius: 15px;
         transition: all 0.2s ease;
     }
 
         #categoriesContainer .specification-row:hover {
-            background-color: #edbd3d;
+            background-color: var(--adm-section);
             transform: translateY(-1px);
         }
 
@@ -938,10 +950,10 @@ html {
         box-sizing: border-box;
         margin: 0;
         padding: 0 12px;
-        background-color: #f8eec7;
+        background-color: var(--adm-card);
         border: none;
         border-radius: 10px;
-        color: #1b0f0d;
+        color: var(--adm-text);
         font-family: Arial, sans-serif;
         font-size: 13px;
     }
@@ -955,7 +967,7 @@ html {
         min-height: 36px;
         height: auto;
         line-height: 1.4;
-        color: #6f5d2d;
+        color: var(--adm-muted);
         font-weight: 400;
     }
 
@@ -977,13 +989,13 @@ html {
         margin-top: 12px;
         padding: 12px 16px;
         box-sizing: border-box;
-        background-color: #f1c44e;
+        background-color: var(--adm-section);
         border-radius: 15px;
         transition: 0.2s ease;
     }
 
         #categoriesContainer .specification-row:hover {
-            background-color: #edbd3d;
+            background-color: var(--adm-section);
         }
 
 
@@ -997,7 +1009,7 @@ html {
         justify-content: center;
         overflow: hidden;
         border-radius: 12px;
-        background-color: #f8eec7;
+        background-color: var(--adm-card);
     }
 
         #categoriesContainer .category-container-image img {
@@ -1008,7 +1020,7 @@ html {
 
     #categoriesContainer .no-image {
         font-size: 11px;
-        color: #7b6a3a;
+        color: var(--adm-muted);
         text-align: center;
     }
 
@@ -1023,9 +1035,9 @@ html {
         margin: 0;
         padding: 0 12px;
         box-sizing: border-box;
-        background-color: #f8eec7;
+        background-color: var(--adm-card);
         border-radius: 10px;
-        color: #1b0f0d;
+        color: var(--adm-text);
         font-size: 15px;
         font-weight: 600;
     }
@@ -1041,9 +1053,9 @@ html {
         margin: 0;
         padding: 10px 12px;
         box-sizing: border-box;
-        background-color: #f8eec7;
+        background-color: var(--adm-card);
         border-radius: 10px;
-        color: #6f5d2d;
+        color: var(--adm-muted);
         font-size: 13px;
         line-height: 1.4;
     }
@@ -1067,8 +1079,8 @@ html {
         padding: 0;
         border: none;
         border-radius: 9px;
-        background-color: #e77713;
-        color: #ffffff;
+        background-color: var(--adm-primary);
+        color: var(--adm-secondary);
         cursor: pointer;
         transition: 0.2s ease;
     }
@@ -1083,16 +1095,16 @@ html {
     }
 
     #categoriesContainer .edit-category-button:hover {
-        background-color: #a6540c;
+        background-color: var(--adm-primary);
         transform: scale(1.05);
     }
 
     #categoriesContainer .delete-specification:hover {
-        background-color: #b63d24;
+        background-color: var(--adm-primary);
         transform: scale(1.05);
     }
 
-   
+
 
 
 /* Телефон */
@@ -1117,66 +1129,66 @@ html {
     }
 }
 
-    #categoriesContainer .edit-category-button {
-        width: 36px;
-        height: 36px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        border: none;
-        border-radius: 9px;
-        background-color: #e77713;
-        color: #ffffff;
-        text-decoration: none;
-        font-size: 18px;
-        cursor: pointer;
-        transition: all 0.2s ease;
+#categoriesContainer .edit-category-button {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 9px;
+    background-color: var(--adm-primary);
+    color: var(--adm-secondary);
+    text-decoration: none;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    #categoriesContainer .edit-category-button:hover {
+        background-color: var(--adm-primary);
+        color: var(--adm-secondary);
+        transform: scale(1.05);
     }
 
-        #categoriesContainer .edit-category-button:hover {
-            background-color: #a6540c;
-            color: #ffffff;
-            transform: scale(1.05);
-        }
+#categoriesContainer .category-list-actions form {
+    margin: 0;
+    padding: 0;
+}
 
-    #categoriesContainer .category-list-actions form {
-        margin: 0;
-        padding: 0;
+#categoriesContainer .delete-specification {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    background-color: var(--adm-primary);
+    color: var(--adm-secondary);
+    font-size: 21px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+    #categoriesContainer .delete-specification:hover {
+        background-color: var(--adm-primary);
+        color: var(--adm-secondary);
+        transform: scale(1.05);
     }
 
-    #categoriesContainer .delete-specification {
-        width: 36px;
-        height: 36px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-sizing: border-box;
-        padding: 0;
-        border: none;
-        border-radius: 9px;
-        background-color: #e77713;
-        color: #ffffff;
-        font-size: 21px;
-        cursor: pointer;
-        transition: all 0.2s ease;
-    }
-
-        #categoriesContainer .delete-specification:hover {
-            background-color: #b63d24;
-            color: #ffffff;
-            transform: scale(1.05);
-        }
-
-    #categoriesContainer .empty-specifications {
-        margin: 15px 0 0;
-        padding: 25px;
-        border-radius: 15px;
-        background-color: #f1c44e;
-        color: #1b0f0d;
-        font-size: 14px;
-        text-align: center;
-    }
+#categoriesContainer .empty-specifications {
+    margin: 15px 0 0;
+    padding: 25px;
+    border-radius: 15px;
+    background-color: var(--adm-section);
+    color: var(--adm-text);
+    font-size: 14px;
+    text-align: center;
+}
 
 @media (max-width: 700px) {
 
@@ -1207,8 +1219,8 @@ html {
     width: 100%;
     box-sizing: border-box;
     padding: 30px 35px 70px;
-    background-color: #f1c44e;
-    color: #1b0f0d;
+    background-color: var(--adm-section);
+    color: var(--adm-text);
     border-radius: 20px;
 }
 
@@ -1226,13 +1238,13 @@ html {
         margin: 0 0 7px;
         font-size: 26px;
         font-weight: 600;
-        color: #1b0f0d;
+        color: var(--adm-text);
     }
 
     .subcategories-header p {
         margin: 0;
         font-size: 14px;
-        color: #7b6a3a;
+        color: var(--adm-muted);
     }
 
 
@@ -1248,7 +1260,7 @@ html {
     box-sizing: border-box;
     margin-bottom: 12px;
     padding: 14px 18px;
-    background-color: #f1c44e;
+    background-color: var(--adm-section);
     border-radius: 15px;
     transition: all 0.2s ease;
 }
@@ -1257,7 +1269,7 @@ html {
     /* Hover */
 
     .subcategory-container:hover {
-        background-color: #edbd3d;
+        background-color: var(--adm-section);
         transform: translateY(-1px);
     }
 
@@ -1275,7 +1287,7 @@ html {
     justify-content: center;
     overflow: hidden;
     border-radius: 12px;
-    background-color: #f8eec7;
+    background-color: var(--adm-card);
 }
 
 
@@ -1289,7 +1301,7 @@ html {
 
 .no-image {
     font-size: 11px;
-    color: #7b6a3a;
+    color: var(--adm-muted);
     text-align: center;
 }
 
@@ -1309,7 +1321,7 @@ html {
         margin: 0 0 7px;
         font-size: 16px;
         font-weight: 600;
-        color: #1b0f0d;
+        color: var(--adm-text);
     }
 
 
@@ -1317,7 +1329,7 @@ html {
         margin: 0;
         font-size: 13px;
         line-height: 1.5;
-        color: #6f5d2d;
+        color: var(--adm-muted);
         overflow: hidden;
         text-overflow: ellipsis;
     }
@@ -1348,8 +1360,8 @@ html {
     box-sizing: border-box;
     border: none;
     border-radius: 9px;
-    background-color: #e77713;
-    color: #ffffff;
+    background-color: var(--adm-primary);
+    color: var(--adm-secondary);
     cursor: pointer;
     text-decoration: none;
     transition: all 0.2s ease;
@@ -1370,8 +1382,8 @@ html {
 ========================================= */
 
     .subcategory-icon-btn:not(.delete-btn):hover {
-        background-color: #a6540c;
-        color: #ffffff;
+        background-color: var(--adm-primary);
+        color: var(--adm-secondary);
         transform: scale(1.05);
     }
 
@@ -1381,8 +1393,8 @@ html {
 ========================================= */
 
     .subcategory-icon-btn.delete-btn:hover {
-        background-color: #b63d24;
-        color: #ffffff;
+        background-color: var(--adm-primary);
+        color: var(--adm-secondary);
         transform: scale(1.05);
     }
 
@@ -1395,8 +1407,8 @@ html {
     margin: 20px 0 0;
     padding: 25px;
     border-radius: 15px;
-    background-color: #f1c44e;
-    color: #1b0f0d;
+    background-color: var(--adm-section);
+    color: var(--adm-text);
     font-size: 14px;
     text-align: center;
 }
@@ -1568,6 +1580,7 @@ html {
             flex-shrink: 0;
         }
 }
+
 @media (max-width: 767.98px) {
 
     .category-bar {
@@ -1600,7 +1613,7 @@ html {
             line-height: 1.2;
             white-space: normal; /* довгі назви можуть переноситись усередині */
             text-decoration: none;
-            background: #fff;
+            background: var(--adm-bg);
             border: 1px solid #e3e7ec;
             border-radius: 17px;
         }
@@ -1619,7 +1632,7 @@ html {
     display: block;
     font-size: 17px;
     font-weight: 600;
-    color: #333;
+    color: var(--adm-text);
     margin-bottom: 15px;
 }
 
@@ -1636,8 +1649,8 @@ html {
     height: 130px;
     border-radius: 12px;
     overflow: hidden;
-    background-color: #f5f5f5;
-    border: 1px solid #ddd;
+    background-color: var(--adm-card);
+    border: 1px solid var(--adm-border);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -1676,6 +1689,160 @@ html {
 }
 
     .image-delete-btn:hover {
-        background-color: #b91c1c;
+        background-color: var(--adm-primary);
         transform: scale(1.1);
     }
+
+
+/* =========================================
+   ФОРМА
+========================================= */
+
+.color-settings {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 14px 70px;
+    box-sizing: border-box;
+    color: var(--adm-text);
+    font-family: Arial, sans-serif;
+}
+
+    /* =========================================
+   ЗАГОЛОВОК
+========================================= */
+    .color-settings h2 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        font-weight: 600;
+        color: var(--adm-text);
+    }
+
+.settings-description {
+    margin: 0 0 22px;
+    font-size: 12px;
+    color: var(--adm-muted);
+}
+
+/* =========================================
+   СЕКЦІЇ
+========================================= */
+
+.color-section {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 22px 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--adm-border);
+    background-color: var(--adm-bg);
+}
+
+    .color-section h3 {
+        margin: 0 0 20px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--adm-text);
+    }
+
+/* =========================================
+   ПОЛЯ КОЛЬОРІВ
+========================================= */
+
+.color-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 45px;
+    box-sizing: border-box;
+    padding: 6px 10px;
+    margin-bottom: 17px;
+    background-color: var(--adm-bg);
+    border: 1px solid var(--adm-border);
+    transition: all 0.15s ease;
+}
+
+    .color-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .color-item:hover {
+        background-color: var(--adm-card);
+        border-color: var(--adm-primary);
+    }
+
+    .color-item label {
+        font-size: 12px;
+        color: var(--adm-text);
+        cursor: pointer;
+    }
+
+    /* =========================================
+   INPUT COLOR
+========================================= */
+
+    .color-item input[type="color"] {
+        width: 42px;
+        height: 30px;
+        padding: 2px;
+        border: 1px solid var(--adm-border);
+        outline: none;
+        background-color: var(--adm-bg);
+        cursor: pointer;
+    }
+
+        .color-item input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 2px;
+        }
+
+        .color-item input[type="color"]::-webkit-color-swatch {
+            border: none;
+        }
+
+        .color-item input[type="color"]::-moz-color-swatch {
+            border: none;
+        }
+
+/* =========================================
+   КНОПКА
+========================================= */
+
+.save-colors {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 36px;
+    padding: 0 13px;
+    margin-top: 3px;
+    box-sizing: border-box;
+    border: 1px solid var(--adm-primary);
+    background-color: var(--adm-primary);
+    color: var(--adm-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+    .save-colors:hover {
+        background-color: var(--adm-primary);
+        border-color: var(--adm-primary);
+    }
+/* =========================================
+   АДАПТИВНІСТЬ
+========================================= */
+
+@media (max-width: 600px) {
+    .product-edit-page {
+        padding: 20px 12px 50px;
+    }
+
+    .color-section {
+        padding: 18px 14px;
+    }
+
+    .color-settings h2 {
+        font-size: 19px;
+    }
+}
