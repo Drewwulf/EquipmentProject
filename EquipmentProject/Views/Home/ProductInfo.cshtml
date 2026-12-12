@@ -1,6 +1,6 @@
 ﻿
 @model EquipmentProject.Models.Product
-
+@using EquipmentProject.Enums
 @{
     ViewData["Title"] = Model.ProductName;
 }
@@ -207,7 +207,7 @@
             <h1 class="product-view-title">
                 @Model.ProductName
             </h1>
-
+            
 
             <div class="product-view-separator"></div>
 
@@ -217,6 +217,32 @@
             <div class="product-view-price">
                 @Model.Price.ToString("N0") ₴
             </div>
+            <!-- СТАТУС ТОВАРУ -->
+            <div class="product-view-stock" style="margin:15px 0px;">
+
+                @switch (Model.Status)
+                {
+                    case ProductStatus.InStock:
+                        <span style="color:#30CB30;padding:5px;border-radius:5px;font-weight:700;" class="stock-available">В наявності</span>
+                        break;
+
+                    case ProductStatus.LowStock:
+                        <span style="color:#30CB30;padding:5px;border-radius:5px;font-weight:700;" class="stock-low">Менше 5 штук</span>
+                        break;
+
+                    case ProductStatus.OutOfStock:
+                        <span style="color:#D31E1E;padding:5px;border-radius:5px;font-weight:700;" class="stock-empty">Немає в наявності</span>
+                        break;
+
+                    case ProductStatus.Expected:
+                        <span style="color:#FF7000;background-color:orange;padding:5px;border-radius:5px;font-weight:700;" class="stock-waiting">
+                            Очікується з @Model.AvailableDate?.ToString("dd.MM.yyyy")
+                        </span>
+                        break;
+                }
+
+            </div>
+
 
             <div class="product-view-price-note">
                 Ціна вказана за умови самовивозу зі складу
@@ -300,6 +326,12 @@
             </div>
 
         </div>
+
+
+
+
+
+
 
         <!-- Технічні характеристики -->
         <div class="product-view-specifications">

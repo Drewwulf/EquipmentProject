@@ -108,7 +108,9 @@ namespace EquipmentProject.Controllers
                 IsRecomended = Model.IsRecomended,
                 ImgPath = ImgPaths,
                 TechnicalCharacteristics = Model.TechnicalCharacteristics,
-                YouTubeVideo = Model.YouTubeVideo
+                YouTubeVideo = Model.YouTubeVideo,
+                Status = Model.Status,
+                AvailableDate = Model.AvailableDate
             };
 
             _context.Products.Add(product);
@@ -238,10 +240,12 @@ namespace EquipmentProject.Controllers
             product.FullDescription = Model.FullDescription;
             product.IsNew = Model.IsNew;
             product.IsRecomended = Model.IsRecomended;
+            product.Status = Model.Status;
+            product.AvailableDate = Model.AvailableDate;
             product.YouTubeVideo = string.IsNullOrWhiteSpace(Model.YouTubeVideo)
                 ? null
                 : Model.YouTubeVideo.Trim();
-
+        
             if (Model.MainImage != null && Model.MainImage.Length > 0)
             {
                 var uploadsFolder = Path.Combine(

@@ -1,4 +1,5 @@
 ﻿@model EquipmentProject.Models.ViewModels.ProductViewModel
+@using EquipmentProject.Enums
 @{
     ViewData["Title"] = Model.View == "Edit" ? "Редагувати товар" : "Створити товар";
     bool IsEdit = Model.View == "Edit";
@@ -157,6 +158,49 @@
                        id="videoUrl" />
 
             </div>
+
+            <!-- СТАТУС ТОВАРУ -->
+            <div class="product-field">
+
+                <label asp-for="Status">
+                    Статус товару
+                </label>
+
+                <select asp-for="Status" id="productStatus">
+                    <option value="1">В наявності</option>
+                    <option value="2">Менше 5 штук</option>
+                    <option value="3">Немає в наявності</option>
+                    <option value="4">Очікується надходження</option>
+                </select>
+
+            </div>
+
+            <!-- ДАТА НАДХОДЖЕННЯ -->
+            <div class="product-field" id="availableDateField">
+
+                <label asp-for="AvailableDate">
+                    Дата надходження
+                </label>
+
+                <input asp-for="AvailableDate"
+                       type="date" />
+
+            </div>
+
+            <script>
+                            const statusSelect = document.getElementById("productStatus");
+                            const dateField = document.getElementById("availableDateField");
+
+                            function toggleAvailableDate() {
+                                dateField.style.display =
+                                    statusSelect.value === "4" ? "block" : "none";
+                            }
+
+                            statusSelect.addEventListener("change", toggleAvailableDate);
+
+                            toggleAvailableDate();
+            </script>
+
 
             <!-- Checkbox -->
             <div class="product-checkboxes">
