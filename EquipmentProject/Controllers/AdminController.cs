@@ -3,6 +3,7 @@ using EquipmentProject.Models;
 using EquipmentProject.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
@@ -73,6 +74,35 @@ namespace EquipmentProject.Controllers
             };
 
             return View(model);
+        }
+
+        public async Task<IActionResult> ColorSettings()
+        {
+            if (_context.ColorSettings.Any())
+            {
+                var cs = await _context.ColorSettings
+                    .OrderByDescending(x => x.Id)
+                    .FirstOrDefaultAsync();
+
+                var model = new ColorSettingViewModel
+                {
+                    CMain = cs?.CMain,
+                    CNavbar = cs?.CNavbar,
+                    CFooter = cs?.CFooter,
+                    CMainButton = cs?.CMainButton,
+                    CSecondButton = cs?.CSecondButton,
+
+                    CPageCategory = cs?.CPageCategory,
+                    CPageNProduct = cs?.CPageNProduct,
+                    CPageFYProduct = cs?.CPageFYProduct,
+                    CPageProduct = cs?.CPageProduct,
+
+                    CText = cs?.CText
+                };
+
+                return View(model);
+            }
+            return View(new ColorSettingViewModel { });
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -252,6 +282,7 @@ namespace EquipmentProject.Controllers
         }
 
 
+
         public IActionResult DeleteImage(int id)
         {
             var image = _context.Images.Where(i => i.Id == id).FirstOrDefault();
@@ -281,6 +312,49 @@ namespace EquipmentProject.Controllers
             }
         }
 
+
+        public IActionResult SaveColorSettings(ColorSettingViewModel cs)
+        {
+            if (!_context.ColorSettings.Any())
+            {
+                var cls = new ColorSettings
+                {
+                    CMain = cs?.CMain,
+                    CNavbar = cs?.CNavbar,
+                    CFooter = cs?.CFooter,
+                    CMainButton = cs?.CMainButton,
+                    CSecondButton = cs?.CSecondButton,
+
+                    CPageCategory = cs?.CPageCategory,
+                    CPageNProduct = cs?.CPageNProduct,
+                    CPageFYProduct = cs?.CPageFYProduct,
+                    CPageProduct = cs?.CPageProduct,
+
+                    CText = cs?.CText
+                };
+
+                _context.ColorSettings.Add(cls);
+                _context.SaveChanges();
+
+            }else
+            {
+                var lastcls = _context.ColorSettings.OrderBy(x => x.Id).Last();
+                lastcls.CMain = cs?.CMain;
+                lastcls.CNavbar = cs?.CNavbar;
+                lastcls.CFooter = cs?.CFooter;
+                lastcls.CMainButton = cs?.CMainButton;
+                lastcls.CSecondButton = cs?.CSecondButton;
+
+                lastcls.CPageCategory = cs?.CPageCategory;
+                lastcls.CPageNProduct = cs?.CPageNProduct;
+                lastcls.CPageFYProduct = cs?.CPageFYProduct;
+                lastcls.CPageProduct = cs?.CPageProduct;
+
+                lastcls.CText = cs?.CText;
+                _context.SaveChanges();
+            }
+            return RedirectToAction("ColorSettings");
+        }
     }
 
 }

@@ -24,6 +24,7 @@ namespace EquipmentProject.Data
         public DbSet<Images> Images { get; set; }
 
         public DbSet<SiteSettings> SiteSettings { get; set; }
+        public DbSet<ColorSettings> ColorSettings { get; set; }
         public DbSet<Contact> Contacts { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)

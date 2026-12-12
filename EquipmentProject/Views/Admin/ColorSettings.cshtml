@@ -1,0 +1,76 @@
+﻿@model EquipmentProject.Models.ViewModels.ColorSettingViewModel;
+<form class="color-settings" asp-controller="Admin" asp-action="SaveColorSettings" method="post">
+    <h2>Налаштування кольорів</h2>
+    <p class="settings-description">Налаштуй кольорову палітру свого сайту.</p>
+
+    <div class="color-section">
+        <h3>Основні кольори</h3>
+
+        <div class="color-item">
+            <label for="backgroundColor">Задній фон</label>
+            <input type="color" id="backgroundColor" value="@Model.CMain" asp-for="CMain">
+        </div>
+
+        <div class="color-item">
+            <label for="footerColor">Футер</label>
+            <input type="color" id="footerColor" value="@Model.CFooter" asp-for="CFooter">
+        </div>
+
+        <div class="color-item">
+            <label for="navbarColor">Навбар</label>
+            <input type="color" id="navbarColor" value="@Model.CNavbar" asp-for="CNavbar">
+        </div>
+    </div>
+
+    <div class="color-section">
+        <h3>Кольори кнопок</h3>
+
+        <div class="color-item">
+            <label for="primaryButton">Основні кнопки</label>
+            <input type="color" id="primaryButton" value="@Model.CMainButton" asp-for="CMainButton">
+        </div>
+
+        <div class="color-item">
+            <label for="secondaryButton">Другорядні кнопки</label>
+            <input type="color" id="secondaryButton" value="@Model.CSecondButton" asp-for="CSecondButton">
+        </div>
+    </div>
+
+    <div class="color-section">
+        <h3>Інші сторінки</h3>
+
+        <div class="color-item">
+            <label for="categoryColor">Сторінки категорій</label>
+            <input type="color" id="categoryColor" value="@Model.CPageCategory" asp-for="CPageCategory">
+        </div>
+
+        <div class="color-item">
+            <label for="newProductsColor">Сторінки нових товарів</label>
+            <input type="color" id="newProductsColor" value="@Model.CPageNProduct" asp-for="CPageNProduct">
+        </div>
+
+        <div class="color-item">
+            <label for="recommendedColor">Сторінки рекомендованих товарів</label>
+            <input type="color" id="recommendedColor" value="@Model.CPageFYProduct" asp-for="CPageFYProduct">
+        </div>
+
+        <div class="color-item">
+            <label for="productColor">Сторінки товару</label>
+            <input type="color" id="productColor" value="@Model.CPageProduct" asp-for="CPageProduct">
+        </div>
+    </div>
+    <div class="color-section">
+        <h3>Кольор текстів</h3>
+
+        <div class="color-item">
+            <label for="categoryColor">Кольор (основного) тексту</label>
+            <input type="color" id="categoryColor" value="@Model.CText" asp-for="CText">
+        </div>
+
+   
+    </div>
+
+    <button type="submit" class="save-colors">
+        Зберегти налаштування
+    </button>
+</form>
