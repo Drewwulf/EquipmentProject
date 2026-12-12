@@ -1,4 +1,6 @@
-﻿namespace EquipmentProject.Models.ViewModels
+﻿using EquipmentProject.Enums;
+
+namespace EquipmentProject.Models.ViewModels
 {
     public class ProductViewModel
     {
@@ -18,6 +20,9 @@
         public string ImgPath { get; set; }
         public string SubCategoryName { get; set; }
         public string? YouTubeVideo { get; set; }
+        public ProductStatus Status { get; set; } 
+
+        public DateTime? AvailableDate { get; set; }
 
         public IFormFileCollection GalleryImages { get; set; }
         public List<Images> Images { get; set; } = new();

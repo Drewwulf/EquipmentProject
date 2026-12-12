@@ -1,5 +1,5 @@
 ﻿@model EquipmentProject.Models.ViewModels.ProductViewModel
-
+@using EquipmentProject.Enums
 <section class="new-products-section detailsColor">
 
     <div class="new-products-container">
@@ -39,6 +39,33 @@
                         <p class="product-description">
                             @pcatalog.ShortDescription
                         </p>
+
+                        <!-- СТАТУС ТОВАРУ -->
+            <div class="product-view-stock" style="margin:15px 0px;">
+
+                @switch (pcatalog.Status)
+                {
+                    case ProductStatus.InStock:
+                        <span style="color:#40B729;padding:5px;border-radius:5px;font-weight:700;" class="stock-available">В наявності</span>
+                        break;
+
+                    case ProductStatus.LowStock:
+                        <span style="color:#40B729;padding:5px;border-radius:5px;font-weight:700;" class="stock-low">Менше 5 штук</span>
+                        break;
+
+                    case ProductStatus.OutOfStock:
+                        <span style="color:#D31E1E;padding:5px;border-radius:5px;font-weight:700;" class="stock-empty">Немає в наявності</span>
+                        break;
+
+                    case ProductStatus.Expected:
+                        <span style="color:#FF7000;padding:5px;border-radius:5px;font-weight:700;" class="stock-waiting">
+                            Очікується з @pcatalog.AvailableDate?.ToString("dd.MM.yyyy")
+                        </span>
+                        break;
+                }
+
+            </div>
+
 
                         <div class="product-bottom">
 
