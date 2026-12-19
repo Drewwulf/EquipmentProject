@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/nav.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/css/New.css"></link>
     <link rel="stylesheet" href="~/EquipmentProject.styles.css" asp-append-version="true" />
     <!-- було -->
 <link rel="stylesheet" href="~/https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined..." />
@@ -54,7 +55,13 @@
                     <img src="/lib/restore_from_trash_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
                     <span>Видалені дані</span>
                 </a>
-            </nav> <!-- Bottom --> 
+				<a asp-controller="ConsultationOrders" asp-action="Index" class="sidebar-link">
+					<img style="filter: invert(0);" src="/lib/orders_24dp_FFFFF_FILL0_wght400_GRAD0_opsz24.png"  />
+					<span>Замовлення</span>
+				</a>
+
+
+			</nav> <!-- Bottom --> 
             <form class="sidebar-link-form" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
             <div class="sidebar-bottom">
                 

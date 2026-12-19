@@ -27,6 +27,8 @@ namespace EquipmentProject.Data
         public DbSet<ColorSettings> ColorSettings { get; set; }
         public DbSet<Contact> Contacts { get; set; }
 
+        public DbSet<ConsultationOrder> ConsultationOrders { get; set; }
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
