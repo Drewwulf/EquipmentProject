@@ -1,0 +1,19 @@
+﻿@model EquipmentProject.Models.ViewModels.ColorSettingViewModel
+
+<style>
+    :root {
+        --c-main: @Html.Raw(Model.CMain ?? "#ffffff");
+        --c-navbar: @Html.Raw(Model.CNavbar ?? "#ffffff");
+        --c-footer: @Html.Raw(Model.CFooter ?? "#ffffff");
+
+        --c-main-button: @Html.Raw(Model.CMainButton ?? "#e77713");
+        --c-second-button: @Html.Raw(Model.CSecondButton ?? "#ffffff");
+
+        --c-page-category: @Html.Raw(Model.CPageCategory ?? "#ffffff");
+        --c-page-nproduct: @Html.Raw(Model.CPageNProduct ?? "#ffffff");
+        --c-page-fyproduct: @Html.Raw(Model.CPageFYProduct ?? "#ffffff");
+        --c-page-product: @Html.Raw(Model.CPageProduct ?? "#ffffff");
+
+        --c-text: @Html.Raw(Model.CText ?? "#111827");
+    }
+</style>

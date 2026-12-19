@@ -37,7 +37,7 @@
 @using EquipmentProject.Data
 @using Microsoft.EntityFrameworkCore
     @inject ApplicationDbContext Context
-
+    @await Component.InvokeAsync("ColorSettings")
 </head>
 <body>
     <nav class="navbar">
