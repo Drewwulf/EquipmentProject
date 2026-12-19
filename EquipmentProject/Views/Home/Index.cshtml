@@ -135,7 +135,7 @@
 
 </section>
 <section class="new-products-section" id="new">
-    
+
     <div class="new-products-container">
 
         <div class="section-heading">
@@ -145,55 +145,95 @@
 
         <div class="products-grid">
 
-            <!-- Товар 1 -->
             @foreach (var product in Model.Products)
             {
                 if (product.IsNew == true)
                 {
+                    <a asp-controller="Home"
+                       asp-action="ProductInfo"
+                       asp-route-id="@product.Id"
+                       style="text-decoration:none;">
 
+                        <div class="product-card">
 
-                                        <a asp-controller="Home" 
-                                        asp-action="ProductInfo"
-                                        asp-route-id="@product.Id" style="text-decoration:none;">
-                    <div class="product-card">
+                            <div class="product-image-box">
+                                <span class="product-badge">НОВИНКА</span>
 
-                        <div class="product-image-box" >
-                            <span class="product-badge">НОВИНКА</span>
-
-                            <div class="no-image">
-                                <img src="@product.ImgPath" alt="@product.ProductName" />
+                                <div class="no-image">
+                                    <img src="@product.ImgPath" alt="@product.ProductName" />
+                                </div>
                             </div>
-                        </div>
 
-                        <div class="product-content">
-                            <span class="product-article">Арт.@product.Articul</span>
+                            <div class="product-content">
 
-                            <h3 class="product-title">
-                                @product.ProductName
-                            </h3>
-
-                            <p class="product-description">
-                                @product.ShortDescription
-                            </p>
-
-                            <div class="product-bottom">
-                                <span class="product-price">
-                                    @product.Price ₴
+                                <span class="product-article">
+                                    Арт.@product.Articul
                                 </span>
 
-                              
-                                   
-                                    <span class="product-details"> Детальніше</span>
-                                
+                                <h3 class="product-title">
+                                    @product.ProductName
+                                </h3>
+
+                                <p class="product-description">
+                                    @product.ShortDescription
+                                </p>
+
+                                <!-- СТАТУС ТОВАРУ -->
+                                <div class="product-view-stock" style="margin:15px 0px;">
+
+                                    @switch (product.Status)
+                                    {
+                                        case ProductStatus.InStock:
+                                            <span style="color:#40B729;padding:5px;border-radius:5px;font-weight:700;" class="stock-available">
+                                                В наявності
+                                            </span>
+                                            break;
+
+                                        case ProductStatus.LowStock:
+                                            <span style="color:#40B729;padding:5px;border-radius:5px;font-weight:700;" class="stock-low">
+                                                Менше 5 штук
+                                            </span>
+                                            break;
+
+                                        case ProductStatus.OutOfStock:
+                                            <span style="color:#D31E1E;padding:5px;border-radius:5px;font-weight:700;" class="stock-empty">
+                                                Немає в наявності
+                                            </span>
+                                            break;
+
+                                        case ProductStatus.Expected:
+                                            <span style="color:#FF7000;padding:5px;border-radius:5px;font-weight:700;" class="stock-waiting">
+                                                Очікується з @product.AvailableDate?.ToString("dd.MM.yyyy")
+                                            </span>
+                                            break;
+                                    }
+
+                                </div>
+
+                                <div class="product-bottom">
+
+                                    <span class="product-price">
+                                        @product.Price ₴
+                                    </span>
+
+                                    <span class="product-details">
+                                        Детальніше
+                                    </span>
+
+                                </div>
+
                             </div>
+
                         </div>
 
-                    </div>
                     </a>
-
                 }
             }
-          
+
+        </div>
+
+    </div>
+
 </section>
 
 
