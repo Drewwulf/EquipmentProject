@@ -1,0 +1,225 @@
+﻿@* Поклади як Views/Shared/_ConsultationOrder.cshtml
+   Модель — Id товару.
+
+   Підключення на сторінці товару, ПРОСТО ПІД кнопкою «Замовити консультацію»:
+       <partial name="_ConsultationOrder" model="Model.Id" />
+
+   І на саму кнопку «Замовити консультацію» додай  type="button"  та атрибут  data-consult-toggle  *@
+@model int
+
+<div class="cons" id="consultOrder" hidden>
+    <form class="cons__form" asp-controller="Consultation" asp-action="Create" method="post" novalidate>
+        <input type="hidden" name="productId" value="@Model" />
+        <input type="hidden" name="productUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+
+        <label class="cons__field">
+            <span class="cons__label">Ваше ім’я</span>
+            <input class="cons__input" type="text" name="customerName"
+                   maxlength="60" autocomplete="name" placeholder="Наприклад, Іван" required />
+        </label>
+
+        <label class="cons__field">
+            <span class="cons__label">Номер телефону</span>
+            <input class="cons__input" type="tel" name="phone"
+                   maxlength="20" inputmode="tel" autocomplete="tel" placeholder="+380 __ ___ __ __" required />
+        </label>
+
+        @* Пастка для ботів: людина це поле не бачить *@
+        <input class="cons__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <button type="submit" class="cons__submit">Надіслати</button>
+        <p class="cons__msg" role="status" aria-live="polite" hidden></p>
+    </form>
+</div>
+
+<style>
+    .cons[hidden] { display: none; }
+
+    .cons { margin: 10px 0; animation: cons-in .25s ease; }
+
+    .cons__form {
+        position: relative;
+        display: grid;
+        gap: 12px;
+        padding: 14px;
+        background: rgba(255, 255, 255, .16);
+    }
+
+    .cons__field { display: block; margin: 0; }
+
+    .cons__label {
+        display: block;
+        margin-bottom: 4px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* Поля нейтральні (білі з темним текстом) — читаються на будь-якій кольоровій схемі сайту */
+    .cons__input {
+        display: block;
+        width: 100%;
+        height: 42px;
+        padding: 0 12px;
+        border: 1px solid rgba(0, 0, 0, .45);
+        border-radius: 0;
+        background: #fff;
+        color: #111;
+        font: inherit;
+        font-size: 14px;
+    }
+
+        .cons__input::placeholder { color: #8a8a8a; }
+
+        .cons__input:focus { outline: 2px solid #111; outline-offset: 1px; }
+
+        .cons__input.is-invalid {
+            border-color: #b42318;
+            box-shadow: 0 0 0 1px #b42318;
+        }
+
+    /* Базовий вигляд кнопки (нульова специфічність). Скрипт додає їй класи кнопки
+       «Замовити консультацію», тож вона виглядає так само, як вона, і бере кольори вашої теми. */
+    :where(.cons__submit) {
+        width: 100%;
+        height: 44px;
+        border: 0;
+        background: #111;
+        color: #fff;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .cons__submit:disabled { opacity: .6; cursor: wait; }
+
+    .cons__msg {
+        margin: 0;
+        padding: 9px 12px;
+        border-left: 4px solid;
+        background: #fff;
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .cons__msg[hidden] { display: none; }
+    .cons__msg--error { color: #b42318; }
+    .cons__msg--ok { color: #17703f; }
+
+    /* Після успішної відправки лишається тільки подяка */
+    .cons__form.is-sent .cons__field,
+    .cons__form.is-sent .cons__submit { display: none; }
+
+    .cons__trap {
+        position: absolute;
+        left: -9999px;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    @@keyframes cons-in {
+        from { opacity: 0; transform: translateY(-6px); }
+        to   { opacity: 1; transform: none; }
+    }
+
+    @@media (prefers-reduced-motion: reduce) {
+        .cons { animation: none; }
+    }
+</style>
+
+<script>
+    (function () {
+        function init() {
+            var box = document.getElementById('consultOrder');
+            var trigger = document.querySelector('[data-consult-toggle]');
+            if (!box || !trigger) return;
+
+            var form = box.querySelector('.cons__form');
+            var submit = form.querySelector('.cons__submit');
+            var msg = form.querySelector('.cons__msg');
+            var nameInput = form.elements['customerName'];
+            var phoneInput = form.elements['phone'];
+
+            // «Надіслати» виглядає так само, як кнопка «Замовити консультацію»
+            if (trigger.className) submit.className = trigger.className + ' cons__submit';
+
+            trigger.setAttribute('aria-controls', 'consultOrder');
+            trigger.setAttribute('aria-expanded', 'false');
+
+            function show(text, type) {
+                msg.hidden = false;
+                msg.textContent = text;
+                msg.className = 'cons__msg cons__msg--' + type;
+            }
+
+            function reset() {
+                msg.hidden = true;
+                msg.textContent = '';
+                nameInput.classList.remove('is-invalid');
+                phoneInput.classList.remove('is-invalid');
+            }
+
+            // Клік по кнопці показує / ховає два поля
+            trigger.addEventListener('click', function (e) {
+                e.preventDefault();
+                var opening = box.hidden;
+                box.hidden = !opening;
+                trigger.setAttribute('aria-expanded', String(opening));
+                if (opening) {
+                    form.classList.remove('is-sent');
+                    reset();
+                    nameInput.focus();
+                }
+            });
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                reset();
+
+                var name = nameInput.value.trim();
+                var digits = phoneInput.value.replace(/\D/g, '').length;
+
+                if (!name) {
+                    nameInput.classList.add('is-invalid');
+                    show('Вкажіть ваше ім’я.', 'error');
+                    nameInput.focus();
+                    return;
+                }
+                if (digits < 10) {
+                    phoneInput.classList.add('is-invalid');
+                    show('Вкажіть номер телефону (мінімум 10 цифр).', 'error');
+                    phoneInput.focus();
+                    return;
+                }
+
+                submit.disabled = true;
+                try {
+                    var res = await fetch(form.action, {
+                        method: 'POST',
+                        body: new FormData(form),
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                    var data = await res.json().catch(function () { return {}; });
+
+                    if (!res.ok || !data.ok) {
+                        throw new Error(data.message || 'Не вдалося надіслати. Спробуйте ще раз.');
+                    }
+
+                    form.reset();
+                    form.classList.add('is-sent');
+                    show('Дякуємо! Ми отримали вашу заявку й зателефонуємо найближчим часом.', 'ok');
+                } catch (err) {
+                    show(err.message || 'Помилка з’єднання. Спробуйте ще раз.', 'error');
+                } finally {
+                    submit.disabled = false;
+                }
+            });
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    })();
+</script>

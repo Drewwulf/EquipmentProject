@@ -1,0 +1,127 @@
+﻿@* Поклади як Views/ConsultationOrders/Index.cshtml *@
+@model List<ConsultationOrder>
+
+@{
+    // ↓ Підстав той самий макет, що вгорі інших ваших адмін-сторінок (там, де є бокове меню).
+    //   Якщо адмін-макет підключається автоматично через _ViewStart, цей рядок можна видалити.
+    Layout = "_Layout";
+
+    ViewData["Title"] = "Замовлення консультацій";
+
+    string status = ViewBag.Status as string ?? "";
+    int newCount = (int)ViewBag.NewCount;
+    int doneCount = (int)ViewBag.DoneCount;
+}
+
+@functions {
+    // Час у базі зберігається в UTC, у списку показуємо київський
+    static readonly TimeZoneInfo Kyiv = FindKyiv();
+
+    static TimeZoneInfo FindKyiv()
+    {
+        foreach (var id in new[] { "Europe/Kyiv", "Europe/Kiev", "FLE Standard Time" })
+        {
+            try { return TimeZoneInfo.FindSystemTimeZoneById(id); } catch { }
+        }
+        return TimeZoneInfo.Local;
+    }
+}
+
+<div class="ord-page">
+
+    <h1 class="ord-title">Замовлення консультацій</h1>
+
+    <section class="ord-card">
+        <header class="ord-head">
+            <h2 class="ord-card-title">Заявки покупців</h2>
+
+            <nav class="ord-tabs" aria-label="Фільтр замовлень">
+                <a asp-action="Index" class="ord-tab @(status == "" ? "is-active" : "")">
+                    Усі <span>@(newCount + doneCount)</span>
+                </a>
+                <a asp-action="Index" asp-route-status="new" class="ord-tab @(status == "new" ? "is-active" : "")">
+                    Нові <span>@newCount</span>
+                </a>
+                <a asp-action="Index" asp-route-status="done" class="ord-tab @(status == "done" ? "is-active" : "")">
+                    Оброблені <span>@doneCount</span>
+                </a>
+            </nav>
+        </header>
+
+        @if (!Model.Any())
+        {
+            <div class="ord-empty">
+                @(status == "" ? "Замовлень консультацій поки що немає." : "У цьому розділі замовлень немає.")
+            </div>
+        }
+        else
+        {
+            <div class="ord-tablewrap">
+                <table class="ord-table">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Ім’я</th>
+                            <th>Телефон</th>
+                            <th>Товар</th>
+                            <th>Статус</th>
+                            <th class="ord-right">Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in Model)
+                        {
+                            var local = TimeZoneInfo.ConvertTimeFromUtc(
+                                DateTime.SpecifyKind(o.CreatedAt, DateTimeKind.Utc), Kyiv);
+                            var tel = new string(o.Phone.Where(ch => char.IsDigit(ch) || ch == '+').ToArray());
+
+                            <tr class="@(o.IsProcessed ? "is-done" : "is-new")">
+                                <td data-label="Дата" class="ord-date">@local.ToString("dd.MM.yyyy HH:mm")</td>
+
+                                <td data-label="Ім’я"><span class="ord-name">@o.CustomerName</span></td>
+
+                                <td data-label="Телефон">
+                                    <a class="ord-phone" href="tel:@tel">@o.Phone</a>
+                                </td>
+
+                                <td data-label="Товар">
+                                    @if (!string.IsNullOrEmpty(o.ProductUrl))
+                                    {
+                                        <a class="ord-link" href="@o.ProductUrl" target="_blank" rel="noopener">@(o.ProductName ?? "Товар")</a>
+                                    }
+                                    else
+                                    {
+                                        <span>@(o.ProductName ?? "—")</span>
+                                    }
+                                </td>
+
+                                <td data-label="Статус">
+                                    <span class="ord-status @(o.IsProcessed ? "is-done" : "is-new")">
+                                        @(o.IsProcessed ? "Оброблено" : "Нове")
+                                    </span>
+                                </td>
+
+                                <td class="ord-actions">
+                                    <form asp-action="ToggleProcessed" method="post">
+                                        <input type="hidden" name="id" value="@o.Id" />
+                                        <input type="hidden" name="status" value="@status" />
+                                        <button type="submit" class="ord-btn ord-btn-main">
+                                            @(o.IsProcessed ? "Повернути в нові" : "Позначити обробленим")
+                                        </button>
+                                    </form>
+
+                                    <form asp-action="Delete" method="post"
+                                          onsubmit="return confirm('Видалити це замовлення остаточно?');">
+                                        <input type="hidden" name="id" value="@o.Id" />
+                                        <input type="hidden" name="status" value="@status" />
+                                        <button type="submit" class="ord-btn ord-btn-danger">Видалити</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+</div>
