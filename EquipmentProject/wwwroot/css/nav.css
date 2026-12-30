@@ -38,6 +38,7 @@
     flex-direction: column;
     gap: 3px;
     font-weight: 700;
+       border-bottom: 1px solid #273143;
 }
 
 .sidebar-link span {
@@ -109,8 +110,7 @@
 
 .sidebar-bottom {
     margin-top: auto;
-    padding: 15px 12px;
-    border-top: 1px solid #273143;
+    padding: 0px 12px;
     font-weight: 700;
     width: 100%;
 }

@@ -254,7 +254,7 @@
 
             <!-- КНОПКИ -->
 
-            <div class="product-view-buttons">
+       @if(@Model.Status != ProductStatus.OutOfStock){     <div class="product-view-buttons">
 
        <button type="button"
         data-consult-toggle
@@ -296,8 +296,9 @@
                 </a>
 
             </div>
-<partial name="_ConsultationOrder" model="Model.Id" />
+<partial name="_ConsultationOrder" model="Model.Id" />    }
         </div>
+
 
     </div>
     
@@ -305,7 +306,6 @@
     <!-- =========================
          DESCRIPTION
     ========================= -->
-
 
 
 
