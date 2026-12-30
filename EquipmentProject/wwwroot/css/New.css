@@ -90,7 +90,7 @@
     }
 
     .ord-tab.is-active {
-        background: var(--ord-slate);
+        background:#e77713;
         color: #fff3c4;
     }
 
@@ -249,12 +249,12 @@
     }
 
 .ord-btn-main {
-    background: var(--ord-slate);
+    background: #e77713;
     color: #fff3c4;
 }
 
     .ord-btn-main:hover {
-        background: var(--ord-accent);
+        background:#F17C0B!important;
         color: #fff;
     }
 
