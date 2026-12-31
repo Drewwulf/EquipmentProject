@@ -1,6 +1,7 @@
 using EquipmentProject.Data;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Telegram.Bot;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +26,16 @@ builder.Services
     .AddEntityFrameworkStores<ApplicationDbContext>()
     .AddDefaultTokenProviders();
 
+builder.Services.AddHostedService<EquipmentProject.Services.TelegramBotService>();
+builder.Services.AddSingleton<TelegramBotClient>(sp =>
+{
+    var config = sp.GetRequiredService<IConfiguration>();
+
+    var token = config["Telegram:Token"]
+        ?? throw new InvalidOperationException("Не вказано Telegram Token");
+
+    return new TelegramBotClient(token);
+});
 var app = builder.Build();
 
 using (var scope = app.Services.CreateScope())

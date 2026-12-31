@@ -2,6 +2,7 @@
 using EquipmentProject.Data;
 using EquipmentProject.Models;
 using Microsoft.AspNetCore.Mvc;
+using Telegram.Bot;
 
 
 namespace ArmiVit.Controllers
@@ -11,16 +12,22 @@ namespace ArmiVit.Controllers
     public class ConsultationController : Controller
     {
         private readonly ApplicationDbContext _context;
-
-        public ConsultationController(ApplicationDbContext context)
+        private readonly TelegramBotClient _bot;
+        private readonly IConfiguration _config;
+        public ConsultationController(
+     ApplicationDbContext context,
+     TelegramBotClient bot,
+     IConfiguration config)
         {
             _context = context;
+            _bot = bot;
+            _config = config;
         }
 
         // POST /Consultation/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(
+        public async Task<IActionResult> Create(
             int productId,
             string? customerName,
             string? phone,
@@ -54,7 +61,13 @@ namespace ArmiVit.Controllers
             // (не Name / IsDeleted) — виправте тут.
             var product = _context.Products
                 .Where(p => p.Id == productId && !p.IsDeleted)
-                .Select(p => new { p.Id, p.ProductName })
+                .Select(p => new
+                {
+                    p.Id,
+                    p.ProductName,
+                    p.Articul,
+                    p.Price
+                })
                 .FirstOrDefault();
 
             if (product == null)
@@ -81,14 +94,46 @@ namespace ArmiVit.Controllers
                     CustomerName = customerName,
                     Phone = phone,
                     ProductId = product.Id,
-                    ProductName = product.ProductName.Length > 300 ? product.ProductName[..300] : product.ProductName,
+                    ProductName = product.ProductName.Length > 300
+                        ? product.ProductName[..300]
+                        : product.ProductName,
                     ProductUrl = url,
                     CreatedAt = DateTime.UtcNow
                 });
-                _context.SaveChanges();
+
+                await _context.SaveChangesAsync();
+
+                // Відправлення повідомлення в особистий Telegram
+                try
+                {
+                    var chatId = _config["Telegram:ChatId"];
+
+                    if (!string.IsNullOrWhiteSpace(chatId))
+                    {
+                        string message =
+                            "🛍️ НОВА ЗАЯВКА НА КОНСУЛЬТАЦІЮ\n\n" +
+                            $"👤 Ім'я: {customerName}\n" +
+                            $"📞 Телефон: {phone}\n\n" +
+                            $"📦 Товар: {product.ProductName}\n" +
+                            $"🔢 Артикул: {product.Articul}\n" +
+                            $"💰 Ціна: {product.Price:N0} грн\n\n" +
+                            $"🔗 Сторінка товару:http://malma-various-works.tryasp.net/ {url ?? "Не вказана"}";
+
+                        await _bot.SendMessage(
+                            chatId: chatId,
+                            text: message
+                        );
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Помилка відправки Telegram: " + ex.Message);
+                }
             }
 
             return Ok(new { ok = true });
+
+         
         }
 
         private IActionResult Fail(string message)
