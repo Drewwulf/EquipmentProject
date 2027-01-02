@@ -3,7 +3,7 @@ using EquipmentProject.Data;
 using EquipmentProject.Models;
 using Microsoft.AspNetCore.Mvc;
 using Telegram.Bot;
-
+using Telegram.Bot.Types.ReplyMarkups;
 
 namespace ArmiVit.Controllers
 {
@@ -104,24 +104,30 @@ namespace ArmiVit.Controllers
                 await _context.SaveChangesAsync();
 
                 // Відправлення повідомлення в особистий Telegram
+                // Відправлення повідомлення в Telegram
+                // Повідомлення адміністратору про нову консультацію
                 try
                 {
                     var chatId = _config["Telegram:ChatId"];
 
                     if (!string.IsNullOrWhiteSpace(chatId))
                     {
-                        string message =
-                            "🛍️ НОВА ЗАЯВКА НА КОНСУЛЬТАЦІЮ\n\n" +
-                            $"👤 Ім'я: {customerName}\n" +
-                            $"📞 Телефон: {phone}\n\n" +
-                            $"📦 Товар: {product.ProductName}\n" +
-                            $"🔢 Артикул: {product.Articul}\n" +
-                            $"💰 Ціна: {product.Price:N0} грн\n\n" +
-                            $"🔗 Сторінка товару:http://malma-various-works.tryasp.net/ {url ?? "Не вказана"}";
+                        var message = "🔔 У ВАС НОВА КОНСУЛЬТАЦІЯ!\n\n" +
+                                      "На сайті оформлено нову заявку.";
 
+                        var keyboard = new InlineKeyboardMarkup(new[]
+  {
+    new[]
+    {
+        InlineKeyboardButton.WithCallbackData(
+            "📋 Переглянути всі консультації",
+            "consultations")
+    }
+});
                         await _bot.SendMessage(
                             chatId: chatId,
-                            text: message
+                            text: message,
+                            replyMarkup: keyboard
                         );
                     }
                 }

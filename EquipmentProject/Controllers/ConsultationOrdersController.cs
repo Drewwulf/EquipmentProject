@@ -1,12 +1,12 @@
 ﻿
 using EquipmentProject.Data;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ArmiVit.Controllers
 {
-    // УВАГА: тут телефони клієнтів, тому цей контролер має бути доступний лише адміну.
-    // Постав на нього той самий атрибут/перевірку входу, що й на ваших інших адмін-контролерах
-    // (наприклад [Authorize] або ваш власний фільтр). Інакше список побачить кожен, хто знає адресу.
+    // Доступ лише для користувачів із роллю Admin
+    [Authorize(Roles = "Admin")]
     public class ConsultationOrdersController : Controller
     {
         private readonly ApplicationDbContext _context;
@@ -16,9 +16,9 @@ namespace ArmiVit.Controllers
             _context = context;
         }
 
-        // /ConsultationOrders             — усі замовлення
-        // /ConsultationOrders?status=new   — нові
-        // /ConsultationOrders?status=done  — оброблені
+        // /ConsultationOrders
+        // /ConsultationOrders?status=new
+        // /ConsultationOrders?status=done
         public IActionResult Index(string? status)
         {
             ViewBag.NewCount = _context.ConsultationOrders.Count(o => !o.IsProcessed);
@@ -36,7 +36,6 @@ namespace ArmiVit.Controllers
                 query = query.Where(o => o.IsProcessed);
             }
 
-            // Спочатку нові, у кожній групі найсвіжіші зверху
             var items = query
                 .OrderBy(o => o.IsProcessed)
                 .ThenByDescending(o => o.CreatedAt)
@@ -52,9 +51,7 @@ namespace ArmiVit.Controllers
             var order = _context.ConsultationOrders.FirstOrDefault(o => o.Id == id);
 
             if (order == null)
-            {
                 return NotFound();
-            }
 
             order.IsProcessed = !order.IsProcessed;
             _context.SaveChanges();
@@ -62,7 +59,6 @@ namespace ArmiVit.Controllers
             return RedirectToAction(nameof(Index), new { status });
         }
 
-        // Видалення остаточне (у списку воно підтверджується вікном «Видалити?»)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult Delete(int id, string? status)
@@ -70,9 +66,7 @@ namespace ArmiVit.Controllers
             var order = _context.ConsultationOrders.FirstOrDefault(o => o.Id == id);
 
             if (order == null)
-            {
                 return NotFound();
-            }
 
             _context.ConsultationOrders.Remove(order);
             _context.SaveChanges();
