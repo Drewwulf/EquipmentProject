@@ -2,8 +2,6 @@
 @model List<ConsultationOrder>
 
 @{
-    // ↓ Підстав той самий макет, що вгорі інших ваших адмін-сторінок (там, де є бокове меню).
-    //   Якщо адмін-макет підключається автоматично через _ViewStart, цей рядок можна видалити.
     Layout = "_Layout";
 
     ViewData["Title"] = "Замовлення консультацій";
@@ -23,6 +21,7 @@
         {
             try { return TimeZoneInfo.FindSystemTimeZoneById(id); } catch { }
         }
+
         return TimeZoneInfo.Local;
     }
 }
@@ -32,21 +31,58 @@
     <h1 class="ord-title">Замовлення консультацій</h1>
 
     <section class="ord-card">
+
         <header class="ord-head">
+
             <h2 class="ord-card-title">Заявки покупців</h2>
 
+            <!-- ПОШУК -->
+            @if (Model.Any())
+            {
+                <div class="ord-search-box">
+
+                    <span class="ord-search-icon">⌕</span>
+
+                    <input type="search"
+                           id="ordSearch"
+                           class="ord-search-input"
+                           placeholder="Пошук замовлень..."
+                           autocomplete="off" />
+
+                    <button type="button"
+                            id="clearOrdSearch"
+                            class="ord-search-clear"
+                            aria-label="Очистити пошук">
+                        ×
+                    </button>
+
+                </div>
+            }
+
+            <!-- ФІЛЬТР ЗАМОВЛЕНЬ -->
             <nav class="ord-tabs" aria-label="Фільтр замовлень">
-                <a asp-action="Index" class="ord-tab @(status == "" ? "is-active" : "")">
+
+                <a asp-action="Index"
+                   class="ord-tab @(status == "" ? "is-active" : "")">
                     Усі <span>@(newCount + doneCount)</span>
                 </a>
-                <a asp-action="Index" asp-route-status="new" class="ord-tab @(status == "new" ? "is-active" : "")">
+
+                <a asp-action="Index"
+                   asp-route-status="new"
+                   class="ord-tab @(status == "new" ? "is-active" : "")">
                     Нові <span>@newCount</span>
                 </a>
-                <a asp-action="Index" asp-route-status="done" class="ord-tab @(status == "done" ? "is-active" : "")">
+
+                <a asp-action="Index"
+                   asp-route-status="done"
+                   class="ord-tab @(status == "done" ? "is-active" : "")">
                     Оброблені <span>@doneCount</span>
                 </a>
+
             </nav>
+
         </header>
+
 
         @if (!Model.Any())
         {
@@ -57,7 +93,9 @@
         else
         {
             <div class="ord-tablewrap">
+
                 <table class="ord-table">
+
                     <thead>
                         <tr>
                             <th>Дата</th>
@@ -68,26 +106,43 @@
                             <th class="ord-right">Дії</th>
                         </tr>
                     </thead>
+
                     <tbody>
+
                         @foreach (var o in Model)
                         {
                             var local = TimeZoneInfo.ConvertTimeFromUtc(
                                 DateTime.SpecifyKind(o.CreatedAt, DateTimeKind.Utc), Kyiv);
-                            var tel = new string(o.Phone.Where(ch => char.IsDigit(ch) || ch == '+').ToArray());
 
-                            <tr class="@(o.IsProcessed ? "is-done" : "is-new")">
-                                <td data-label="Дата" class="ord-date">@local.ToString("dd.MM.yyyy HH:mm")</td>
+                            var tel = new string(
+                                o.Phone.Where(ch => char.IsDigit(ch) || ch == '+').ToArray());
 
-                                <td data-label="Ім’я"><span class="ord-name">@o.CustomerName</span></td>
+                            <tr class="@(o.IsProcessed ? "is-done" : "is-new") ord-search-item"
+                                data-order-row>
+
+                                <td data-label="Дата" class="ord-date">
+                                    @local.ToString("dd.MM.yyyy HH:mm")
+                                </td>
+
+                                <td data-label="Ім’я">
+                                    <span class="ord-name">@o.CustomerName</span>
+                                </td>
 
                                 <td data-label="Телефон">
-                                    <a class="ord-phone" href="tel:@tel">@o.Phone</a>
+                                    <a class="ord-phone" href="tel:@tel">
+                                        @o.Phone
+                                    </a>
                                 </td>
 
                                 <td data-label="Товар">
                                     @if (!string.IsNullOrEmpty(o.ProductUrl))
                                     {
-                                        <a class="ord-link" href="@o.ProductUrl" target="_blank" rel="noopener">@(o.ProductName ?? "Товар")</a>
+                                        <a class="ord-link"
+                                           href="@o.ProductUrl"
+                                           target="_blank"
+                                           rel="noopener">
+                                            @(o.ProductName ?? "Товар")
+                                        </a>
                                     }
                                     else
                                     {
@@ -102,26 +157,120 @@
                                 </td>
 
                                 <td class="ord-actions">
+
                                     <form asp-action="ToggleProcessed" method="post">
+
                                         <input type="hidden" name="id" value="@o.Id" />
                                         <input type="hidden" name="status" value="@status" />
+
                                         <button type="submit" class="ord-btn ord-btn-main">
                                             @(o.IsProcessed ? "Повернути в нові" : "Позначити обробленим")
                                         </button>
+
                                     </form>
 
-                                    <form asp-action="Delete" method="post"
+                                    <form asp-action="Delete"
+                                          method="post"
                                           onsubmit="return confirm('Видалити це замовлення остаточно?');">
+
                                         <input type="hidden" name="id" value="@o.Id" />
                                         <input type="hidden" name="status" value="@status" />
-                                        <button type="submit" class="ord-btn ord-btn-danger">Видалити</button>
+
+                                        <button type="submit" class="ord-btn ord-btn-danger">
+                                            Видалити
+                                        </button>
+
                                     </form>
+
                                 </td>
+
                             </tr>
                         }
+
+                        <!-- НЕ ЗНАЙДЕНО -->
+                        <tr id="ordSearchEmpty" style="display:none;">
+                            <td colspan="6" class="ord-search-empty">
+                                Замовлень за вашим запитом не знайдено.
+                            </td>
+                        </tr>
+
                     </tbody>
+
                 </table>
+
             </div>
         }
+
     </section>
+
 </div>
+
+
+<!-- ПОШУК ЗАМОВЛЕНЬ -->
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const searchInput = document.getElementById("ordSearch");
+        const clearButton = document.getElementById("clearOrdSearch");
+
+        const orders = document.querySelectorAll(".ord-search-item");
+        const emptyMessage = document.getElementById("ordSearchEmpty");
+
+        if (!searchInput || !clearButton) return;
+
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function searchOrders() {
+
+            const searchValue = normalizeText(searchInput.value);
+
+            let visibleCount = 0;
+
+            orders.forEach(function (order) {
+
+                const orderText = normalizeText(order.textContent);
+
+                const matches = orderText.includes(searchValue);
+
+                order.style.display = matches ? "" : "none";
+
+                if (matches) {
+                    visibleCount++;
+                }
+
+            });
+
+            if (emptyMessage) {
+                emptyMessage.style.display =
+                    visibleCount === 0 && orders.length > 0
+                        ? "table-row"
+                        : "none";
+            }
+
+            clearButton.style.display =
+                searchInput.value.length > 0 ? "flex" : "none";
+        }
+
+        searchInput.addEventListener("input", searchOrders);
+
+        clearButton.addEventListener("click", function () {
+
+            searchInput.value = "";
+
+            searchOrders();
+
+            searchInput.focus();
+
+        });
+
+        searchOrders();
+
+    });
+</script>

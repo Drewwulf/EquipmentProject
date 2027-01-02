@@ -4,7 +4,7 @@
     ViewData["Title"] = "Видалені дані";
 }
 
-<link rel="stylesheet" href="~/css/deleted-data.css" />
+<link rel="stylesheet" href="~/css/deleted-data.css" asp-append-version="true" />
 
 <div class="deleted-data-page">
 
@@ -21,31 +21,51 @@
 
 
         <!-- =========================
-             КАТЕГОРІЇ
+             ВИДАЛЕНІ КАТЕГОРІЇ
         ========================== -->
 
         <section class="deleted-section">
 
             <div class="deleted-section-header">
 
-                <div>
+                <div class="deleted-section-heading">
                     <h2>Видалені категорії</h2>
 
                     <span class="deleted-count">
-                        @Model.Categories.Count
+                        @(Model.Categories?.Count ?? 0)
                     </span>
+                </div>
+
+                <!-- ПОШУК КАТЕГОРІЙ -->
+                <div class="deleted-search-box">
+
+                    <span class="deleted-search-icon">⌕</span>
+
+                    <input type="search"
+                           id="deletedCategorySearch"
+                           class="deleted-search-input"
+                           placeholder="Пошук категорій..."
+                           autocomplete="off" />
+
+                    <button type="button"
+                            id="clearDeletedCategorySearch"
+                            class="deleted-search-clear"
+                            aria-label="Очистити пошук">
+                        ×
+                    </button>
+
                 </div>
 
             </div>
 
 
-            @if (Model.Categories.Any())
+            @if (Model.Categories != null && Model.Categories.Any())
             {
-                <div class="deleted-list">
+                <div class="deleted-list" id="deletedCategoriesList">
 
                     @foreach (var category in Model.Categories)
                     {
-                        <div class="deleted-item">
+                        <div class="deleted-item deleted-category-item">
 
                             <div class="deleted-item-info">
 
@@ -85,6 +105,12 @@
                         </div>
                     }
 
+                    <p id="deletedCategorySearchEmpty"
+                       class="deleted-search-empty"
+                       style="display:none;">
+                        Категорій за вашим запитом не знайдено.
+                    </p>
+
                 </div>
             }
             else
@@ -97,33 +123,52 @@
         </section>
 
 
-
         <!-- =========================
-             ПІДКАТЕГОРІЇ
+             ВИДАЛЕНІ ПІДКАТЕГОРІЇ
         ========================== -->
 
         <section class="deleted-section">
 
             <div class="deleted-section-header">
 
-                <div>
+                <div class="deleted-section-heading">
                     <h2>Видалені підкатегорії</h2>
 
                     <span class="deleted-count">
-                        @Model.Subcategories.Count
+                        @(Model.Subcategories?.Count ?? 0)
                     </span>
+                </div>
+
+                <!-- ПОШУК ПІДКАТЕГОРІЙ -->
+                <div class="deleted-search-box">
+
+                    <span class="deleted-search-icon">⌕</span>
+
+                    <input type="search"
+                           id="deletedSubcategorySearch"
+                           class="deleted-search-input"
+                           placeholder="Пошук підкатегорій..."
+                           autocomplete="off" />
+
+                    <button type="button"
+                            id="clearDeletedSubcategorySearch"
+                            class="deleted-search-clear"
+                            aria-label="Очистити пошук">
+                        ×
+                    </button>
+
                 </div>
 
             </div>
 
 
-            @if (Model.Subcategories.Any())
+            @if (Model.Subcategories != null && Model.Subcategories.Any())
             {
-                <div class="deleted-list">
+                <div class="deleted-list" id="deletedSubcategoriesList">
 
                     @foreach (var subcategory in Model.Subcategories)
                     {
-                        <div class="deleted-item">
+                        <div class="deleted-item deleted-subcategory-item">
 
                             <div class="deleted-item-info">
 
@@ -133,26 +178,34 @@
 
                             </div>
 
-                            <form asp-controller="Subcategory"
-                                  asp-action="Restore"
-                                  method="post">
+                            <div class="deleted-item-actions">
 
-                                @Html.AntiForgeryToken()
+                                <form asp-controller="Subcategory"
+                                      asp-action="Restore"
+                                      method="post">
 
-                                <input type="hidden"
-                                       name="id"
-                                       value="@subcategory.Id" />
+                                    @Html.AntiForgeryToken()
 
-                                <button type="submit" class="restore-button">
-                                    Відновити
-                                </button>
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@subcategory.Id" />
 
-                            </form>
+                                    <button type="submit" class="restore-button">
+                                        Відновити
+                                    </button>
+
+                                </form>
 
                             </div>
 
-                        
+                        </div>
                     }
+
+                    <p id="deletedSubcategorySearchEmpty"
+                       class="deleted-search-empty"
+                       style="display:none;">
+                        Підкатегорій за вашим запитом не знайдено.
+                    </p>
 
                 </div>
             }
@@ -166,33 +219,52 @@
         </section>
 
 
-
         <!-- =========================
-             ТОВАРИ
+             ВИДАЛЕНІ ТОВАРИ
         ========================== -->
 
         <section class="deleted-section">
 
             <div class="deleted-section-header">
 
-                <div>
+                <div class="deleted-section-heading">
                     <h2>Видалені товари</h2>
 
                     <span class="deleted-count">
-                        @Model.Products.Count
+                        @(Model.Products?.Count ?? 0)
                     </span>
+                </div>
+
+                <!-- ПОШУК ТОВАРІВ -->
+                <div class="deleted-search-box">
+
+                    <span class="deleted-search-icon">⌕</span>
+
+                    <input type="search"
+                           id="deletedProductSearch"
+                           class="deleted-search-input"
+                           placeholder="Пошук товарів..."
+                           autocomplete="off" />
+
+                    <button type="button"
+                            id="clearDeletedProductSearch"
+                            class="deleted-search-clear"
+                            aria-label="Очистити пошук">
+                        ×
+                    </button>
+
                 </div>
 
             </div>
 
 
-            @if (Model.Products.Any())
+            @if (Model.Products != null && Model.Products.Any())
             {
-                <div class="deleted-list">
+                <div class="deleted-list" id="deletedProductsList">
 
                     @foreach (var product in Model.Products)
                     {
-                        <div class="deleted-item">
+                        <div class="deleted-item deleted-product-item">
 
                             <div class="deleted-item-product">
 
@@ -221,28 +293,34 @@
 
                             </div>
 
-
                             <div class="deleted-item-actions">
 
-                            <form asp-controller="Product"
-                                  asp-action="Restore"
-                                  method="post">
+                                <form asp-controller="Product"
+                                      asp-action="Restore"
+                                      method="post">
 
-                                @Html.AntiForgeryToken()
+                                    @Html.AntiForgeryToken()
 
-                                <input type="hidden"
-                                       name="id"
-                                       value="@product.Id" />
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@product.Id" />
 
-                                <button type="submit" class="restore-button">
-                                    Відновити
-                                </button>
+                                    <button type="submit" class="restore-button">
+                                        Відновити
+                                    </button>
 
-                            </form>
+                                </form>
+
                             </div>
 
                         </div>
                     }
+
+                    <p id="deletedProductSearchEmpty"
+                       class="deleted-search-empty"
+                       style="display:none;">
+                        Товарів за вашим запитом не знайдено.
+                    </p>
 
                 </div>
             }
@@ -258,3 +336,104 @@
     </div>
 
 </div>
+
+
+<!-- =========================
+     ПОШУК У ТРЬОХ СЕКЦІЯХ
+========================== -->
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function setupDeletedSearch(inputId, clearId, itemSelector, emptyId) {
+
+            const searchInput = document.getElementById(inputId);
+            const clearButton = document.getElementById(clearId);
+            const items = document.querySelectorAll(itemSelector);
+            const emptyMessage = document.getElementById(emptyId);
+
+            if (!searchInput || !clearButton) return;
+
+            function searchItems() {
+
+                const searchValue = normalizeText(searchInput.value);
+
+                let visibleCount = 0;
+
+                items.forEach(function (item) {
+
+                    const itemText = normalizeText(item.textContent);
+
+                    const matches = itemText.includes(searchValue);
+
+                    item.style.display = matches ? "" : "none";
+
+                    if (matches) {
+                        visibleCount++;
+                    }
+
+                });
+
+                if (emptyMessage) {
+                    emptyMessage.style.display =
+                        visibleCount === 0 && items.length > 0
+                            ? "block"
+                            : "none";
+                }
+
+                clearButton.style.display =
+                    searchInput.value.length > 0 ? "flex" : "none";
+            }
+
+            searchInput.addEventListener("input", searchItems);
+
+            clearButton.addEventListener("click", function () {
+
+                searchInput.value = "";
+
+                searchItems();
+
+                searchInput.focus();
+
+            });
+
+            searchItems();
+        }
+
+
+        // Пошук категорій
+        setupDeletedSearch(
+            "deletedCategorySearch",
+            "clearDeletedCategorySearch",
+            ".deleted-category-item",
+            "deletedCategorySearchEmpty"
+        );
+
+
+        // Пошук підкатегорій
+        setupDeletedSearch(
+            "deletedSubcategorySearch",
+            "clearDeletedSubcategorySearch",
+            ".deleted-subcategory-item",
+            "deletedSubcategorySearchEmpty"
+        );
+
+
+        // Пошук товарів
+        setupDeletedSearch(
+            "deletedProductSearch",
+            "clearDeletedProductSearch",
+            ".deleted-product-item",
+            "deletedProductSearchEmpty"
+        );
+
+    });
+</script>

@@ -1848,6 +1848,849 @@ html {
 }
 
 
+/* Основна сторінка */
+.product-edit-page {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    background: #fff4c2;
+}
+
+/* Контейнер товарів */
+.products-list {
+    width: 100%;
+    min-height: 300px;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+/* Пошук */
+.products-search {
+    width: 100%;
+    max-width: 400px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 15px;
+    background: #ffe69a;
+    border: 1px solid #e9c65b;
+    border-radius: 10px;
+    box-sizing: border-box;
+}
+
+.products-search svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: #5b4515;
+}
+
+.products-search input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #382b0d;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.products-search input::placeholder {
+    color: #826b32;
+}
+
+.products-search:focus-within {
+    border-color: #d99a16;
+    box-shadow: 0 0 0 2px rgba(217, 154, 22, 0.15);
+}
+
+/* Повідомлення про відсутність результатів */
+#noSearchResults {
+    padding: 20px 0;
+    color: #5b4515;
+    text-align: center;
+}
+
+/* Адаптивність */
+@media (max-width: 700px) {
+    .subcategories-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .products-search {
+        max-width: 100%;
+    }
+}
+
+
+/* Заголовок і пошук в один ряд */
+.subcategories-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    width: 100%;
+}
+
+/* Пошук праворуч */
+.products-search {
+    margin-left: auto;
+    flex-shrink: 0;
+    width: 400px;
+    max-width: 45%;
+}
+
+@media (max-width: 700px) {
+    .subcategories-header {
+        flex-wrap: wrap;
+    }
+
+    .products-search {
+        width: 100%;
+        max-width: 100%;
+        margin-left: 0;
+    }
+}
+
+/* ================================
+   ПОШУК КАТЕГОРІЙ
+================================ */
+
+.category-search-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.category-search-header h3 {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+/* Контейнер пошуку */
+
+.category-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 320px;
+    max-width: 100%;
+    height: 44px;
+    background: #fff3c4;
+    border: 1px solid #e7bd50;
+    border-radius: 12px;
+    padding: 0 12px;
+    box-sizing: border-box;
+    transition: 0.2s ease;
+}
+
+/* Іконка */
+
+.category-search-icon {
+    font-size: 25px;
+    color: #9b6815;
+    margin-right: 9px;
+    line-height: 1;
+    transform: rotate(-25deg);
+}
+
+/* Поле введення */
+
+.category-search-input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #1b0f0d;
+    font-size: 14px;
+    font-family: inherit;
+    box-shadow: none !important;
+}
+
+.category-search-input::placeholder {
+    color: #927b4b;
+}
+
+/* При натисканні */
+
+.category-search-box:focus-within {
+    background: #fff8df;
+    border-color: #d99b20;
+    box-shadow: 0 0 0 3px rgba(231, 187, 80, 0.18);
+}
+
+/* Кнопка очищення */
+
+.category-search-clear {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #e7bd50;
+    color: #3b290b;
+    font-size: 19px;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.category-search-clear:hover {
+    background: #d99b20;
+    color: #fff;
+}
+
+/* Повідомлення, якщо нічого не знайдено */
+
+.category-search-empty {
+    padding: 18px 5px;
+    margin: 0;
+    color: #806b43;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Адаптація під телефон */
+
+@media (max-width: 600px) {
+
+    .category-search-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .category-search-box {
+        width: 100%;
+    }
+}
+
+/* ======================================
+   ПОШУК ПІДКАТЕГОРІЙ
+====================================== */
+
+.subcategory-search-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.subcategory-search-header > div:first-child {
+    min-width: 0;
+}
+
+.subcategory-search-header h1 {
+    margin: 0;
+}
+
+.subcategory-search-header p {
+    margin-top: 7px;
+}
+
+/* Контейнер пошуку */
+
+.subcategory-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 320px;
+    max-width: 100%;
+    height: 44px;
+
+    background: #fff3c4;
+    border: 1px solid #e7bd50;
+    border-radius: 12px;
+
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    transition: 0.2s ease;
+}
+
+/* Іконка */
+
+.subcategory-search-icon {
+    font-size: 25px;
+    color: #9b6815;
+    margin-right: 9px;
+    line-height: 1;
+    transform: rotate(-25deg);
+}
+
+/* Поле пошуку */
+
+.subcategory-search-input {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: #1b0f0d;
+
+    font-size: 14px;
+    font-family: inherit;
+
+    box-shadow: none !important;
+}
+
+.subcategory-search-input::placeholder {
+    color: #927b4b;
+}
+
+/* Активний пошук */
+
+.subcategory-search-box:focus-within {
+    background: #fff8df;
+    border-color: #d99b20;
+    box-shadow: 0 0 0 3px rgba(231, 187, 80, 0.18);
+}
+
+/* Кнопка очищення */
+
+.subcategory-search-clear {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: #e7bd50;
+    color: #3b290b;
+
+    font-size: 19px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.subcategory-search-clear:hover {
+    background: #d99b20;
+    color: #fff;
+}
+
+/* Нічого не знайдено */
+
+.subcategory-search-empty {
+    padding: 18px 5px;
+    margin: 0;
+
+    color: #806b43;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Адаптація */
+
+@media (max-width: 600px) {
+
+    .subcategory-search-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .subcategory-search-box {
+        width: 100%;
+    }
+
+}
+
+/* =========================================
+   ПОШУК У ВИДАЛЕНИХ ДАНИХ
+========================================= */
+
+/* Заголовок секції та пошук */
+
+.deleted-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.deleted-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.deleted-section-heading h2 {
+    margin: 0;
+}
+
+/* Контейнер пошуку */
+
+.deleted-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    width: 320px;
+    max-width: 100%;
+    height: 44px;
+
+    background: #fff3c4;
+    border: 1px solid #e7bd50;
+    border-radius: 12px;
+
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    transition: 0.2s ease;
+    flex-shrink: 0;
+}
+
+/* Іконка */
+
+.deleted-search-icon {
+    font-size: 25px;
+    color: #9b6815;
+    margin-right: 9px;
+    line-height: 1;
+    transform: rotate(-25deg);
+}
+
+/* Поле введення */
+
+.deleted-search-input {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: #1b0f0d;
+
+    font-size: 14px;
+    font-family: inherit;
+
+    box-shadow: none !important;
+    min-width: 0;
+}
+
+.deleted-search-input::placeholder {
+    color: #927b4b;
+}
+
+/* Активне поле */
+
+.deleted-search-box:focus-within {
+    background: #fff8df;
+    border-color: #d99b20;
+    box-shadow: 0 0 0 3px rgba(231, 187, 80, 0.18);
+}
+
+/* Кнопка очищення */
+
+.deleted-search-clear {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: #e7bd50;
+    color: #3b290b;
+
+    font-size: 19px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.deleted-search-clear:hover {
+    background: #d99b20;
+    color: #fff;
+}
+
+/* Повідомлення про відсутність результатів */
+
+.deleted-search-empty {
+    width: 100%;
+    padding: 18px 5px;
+    margin: 0;
+
+    color: #806b43;
+    font-size: 14px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* Адаптація для телефону */
+
+@media (max-width: 650px) {
+
+    .deleted-section-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .deleted-search-box {
+        width: 100%;
+    }
+
+}
+
+/* =====================================
+   ПОШУК ЗАМОВЛЕНЬ КОНСУЛЬТАЦІЙ
+===================================== */
+
+/* Шапка */
+
+.ord-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+/* Заголовок */
+
+.ord-card-title {
+    flex-shrink: 0;
+}
+
+/* Контейнер пошуку */
+
+.ord-search-box {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 300px;
+    max-width: 100%;
+    height: 44px;
+
+    background: #fff3c4;
+    border: 1px solid #e7bd50;
+    border-radius: 12px;
+
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    transition: 0.2s ease;
+}
+
+/* Іконка */
+
+.ord-search-icon {
+    font-size: 25px;
+    color: #9b6815;
+
+    margin-right: 9px;
+    line-height: 1;
+
+    transform: rotate(-25deg);
+}
+
+/* Поле */
+
+.ord-search-input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: #1b0f0d;
+
+    font-size: 14px;
+    font-family: inherit;
+
+    box-shadow: none !important;
+}
+
+.ord-search-input::placeholder {
+    color: #927b4b;
+}
+
+/* Фокус */
+
+.ord-search-box:focus-within {
+    background: #fff8df;
+    border-color: #d99b20;
+
+    box-shadow: 0 0 0 3px rgba(231, 187, 80, 0.18);
+}
+
+/* Кнопка очищення */
+
+.ord-search-clear {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: #e7bd50;
+    color: #3b290b;
+
+    font-size: 19px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ord-search-clear:hover {
+    background: #d99b20;
+    color: #fff;
+}
+
+/* Повідомлення про відсутність результатів */
+
+.ord-search-empty {
+    padding: 22px !important;
+
+    text-align: center;
+    color: #806b43;
+
+    font-size: 14px;
+}
+
+/* Вкладки не повинні стискатися */
+
+.ord-tabs {
+    flex-shrink: 0;
+}
+
+/* Адаптація */
+
+@media (max-width: 850px) {
+
+    .ord-head {
+        align-items: stretch;
+    }
+
+    .ord-search-box {
+        width: 100%;
+        order: 3;
+    }
+
+    .ord-tabs {
+        order: 2;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .ord-head {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ord-search-box {
+        width: 100%;
+        order: 2;
+    }
+
+    .ord-tabs {
+        order: 3;
+        flex-wrap: wrap;
+    }
+
+}
+
+/* ======================================
+   ПОШУК ТОВАРІВ
+====================================== */
+
+.product-search-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 22px;
+}
+
+.product-search-header > div:first-child {
+    min-width: 0;
+}
+
+.product-search-header h1 {
+    margin: 0;
+}
+
+.product-search-header p {
+    margin-top: 7px;
+}
+
+/* Контейнер пошуку */
+
+.product-search-box {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 320px;
+    max-width: 100%;
+    height: 44px;
+
+    background: #fff3c4;
+    border: 1px solid #e7bd50;
+    border-radius: 12px;
+
+    padding: 0 12px;
+    box-sizing: border-box;
+
+    transition: 0.2s ease;
+    flex-shrink: 0;
+}
+
+/* Іконка */
+
+.product-search-icon {
+    font-size: 25px;
+    color: #9b6815;
+
+    margin-right: 9px;
+    line-height: 1;
+
+    transform: rotate(-25deg);
+}
+
+/* Поле */
+
+.product-search-input {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: #1b0f0d;
+
+    font-size: 14px;
+    font-family: inherit;
+
+    box-shadow: none !important;
+}
+
+.product-search-input::placeholder {
+    color: #927b4b;
+}
+
+/* Активне поле */
+
+.product-search-box:focus-within {
+    background: #fff8df;
+    border-color: #d99b20;
+
+    box-shadow: 0 0 0 3px rgba(231, 187, 80, 0.18);
+}
+
+/* Кнопка очищення */
+
+.product-search-clear {
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    background: #e7bd50;
+    color: #3b290b;
+
+    font-size: 19px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.product-search-clear:hover {
+    background: #d99b20;
+    color: #fff;
+}
+
+/* Нічого не знайдено */
+
+.product-search-empty {
+    padding: 18px 5px;
+    margin: 0;
+
+    color: #806b43;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Адаптація */
+
+@media (max-width: 600px) {
+
+    .product-search-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+    }
+
+    .product-search-box {
+        width: 100%;
+    }
+
+}
+
 /* =====================================
    СТОРІНКА НАЛАШТУВАНЬ
 ===================================== */
