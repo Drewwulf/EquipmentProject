@@ -3,67 +3,44 @@
     @{
         ViewData["Title"] = "Налаштування";
     }
-    <form asp-controller="Admin" asp-action="SetSettings" method="post"  enctype="multipart/form-data">
-    <div class="product-edit-page">
+   
 
-        <!-- Заголовок -->
-        <h2 class="product-edit-title">Налаштувати сайт</h2>
+<form asp-controller="Admin" asp-action="SetSettings" method="post" enctype="multipart/form-data">
 
+    <div class="setting-page">
 
-        <!-- =========================
-         ОСНОВНА ІНФОРМАЦІЯ
-    ========================== -->
-        <section class="product-section">
+        <h2 class="setting-title">Налаштування сайту</h2>
 
-            <h3>Загальна інформація</h3>
+        <!-- Загальна інформація -->
+        <section class="setting-section">
 
-            <!-- Назва магазину -->
-            <div class="product-field">
-                <label for="shopName">
-                    Назва магазину*
-                </label>
+            <h3 class="setting-heading">Загальна інформація</h3>
 
-                <input type="text"
-                       id="shopName"
-                       asp-for="ShopName"
-                       required />
-            </div>
+            <div class="setting-fields">
 
-            <!-- Заголовок -->
-            <div class="product-field">
-                <label for="headerInfo">
-                    Заголовок банера (головна сторінка)*
-                </label>
+                <div class="setting-field">
+                    <label for="shopName">Назва магазину*</label>
+                    <input type="text" id="shopName" asp-for="ShopName" required />
+                </div>
 
-                <input type="text"
-                       id="headerInfo"
-                       asp-for="HeaderInfo"
-                       required />
-            </div>
+                <div class="setting-field">
+                    <label for="headerInfo">Заголовок банера (головна сторінка)*</label>
+                    <input type="text" id="headerInfo" asp-for="HeaderInfo" required />
+                </div>
 
-            <!-- Підзаголовок -->
-            <div class="product-field">
-                <label for="subHeaderInfo">
-                    Підзаголовок банера
-                </label>
+                <div class="setting-field">
+                    <label for="subHeaderInfo">Підзаголовок банера</label>
+                    <input type="text" id="subHeaderInfo" asp-for="SubHeaderInfo" />
+                </div>
 
-                <input type="text"
-                       id="subHeaderInfo"
-                       asp-for="SubHeaderInfo" />
-            </div>
-
-            <!-- Опис -->
-            <div class="product-field">
-
-                <label for="shopDesc">
-                    Текст *Про компанію*
-                </label>
-
-                <textarea id="shopDesc"
-                          class="full-description"
-                          placeholder="Детальний опис магазину"
-                          asp-for="ShopDesc"
-                          required></textarea>
+                <div class="setting-field setting-field-full">
+                    <label for="shopDesc">Текст «Про компанію»*</label>
+                    <textarea id="shopDesc"
+                              class="setting-textarea"
+                              placeholder="Детальний опис магазину"
+                              asp-for="ShopDesc"
+                              required></textarea>
+                </div>
 
             </div>
 
@@ -71,372 +48,397 @@
 
         </section>
 
-        <section class="product-section">
-            <h3>Фото для сайту</h3>
+        <!-- Фото -->
+        <section class="setting-section">
 
-            <!-- Фото логотипу -->
-            <div class="product-field">
-                <label asp-for="MainImageForLogo">Фото для логотипу</label>
+            <h3 class="setting-heading">Фото для сайту</h3>
 
-                @if (!string.IsNullOrEmpty(Model.ImgForLogo))
-                {
-                    <img src="@Model.ImgForLogo"
-                         alt="Логотип"
-                         style="max-width: 200px;" />
-                }
+            <div class="setting-fields">
 
-                <input type="file"
-                       asp-for="MainImageForLogo"
-                       accept="image/*" />
+                <div class="setting-field">
+                    <label asp-for="MainImageForLogo">Фото для логотипу</label>
+
+                    @if (!string.IsNullOrEmpty(Model.ImgForLogo))
+                    {
+                        <img class="setting-preview setting-logo-preview"
+                             src="@Model.ImgForLogo"
+                             alt="Логотип" />
+                    }
+
+                    <input type="file"
+                           asp-for="MainImageForLogo"
+                           accept="image/*" />
+                </div>
+
+                <div class="setting-field">
+                    <label asp-for="MainImageForHeader">
+                        Фото для заголовка на головній сторінці
+                    </label>
+
+                    @if (!string.IsNullOrEmpty(Model.ImgForHeader))
+                    {
+                        <img class="setting-preview setting-header-preview"
+                             src="@Model.ImgForHeader"
+                             alt="Фото заголовка" />
+                    }
+
+                    <input type="file"
+                           asp-for="ImagesIFormFile"
+                           accept="image/*" />
+                </div>
+
             </div>
 
-            <!-- Фото заголовка -->
-            <div class="product-field">
-                <label asp-for="MainImageForHeader">
-                    Фото для заголовка на головній сторінці
-                </label>
+            <div class="setting-images">
 
-                @if (!string.IsNullOrEmpty(Model.ImgForHeader))
-                {
-                    <img src="@Model.ImgForHeader"
-                         alt="Фото заголовка"
-                         style="max-width: 400px;" />
-                }
+                <label class="setting-images-title">Фото на сторінці</label>
 
-                <input type="file"
-                       asp-for="ImagesIFormFile"
-                       accept="image/*"
-                       />
+                <div class="setting-gallery">
+
+                    @foreach (var image in Model.Images)
+                    {
+                        <div class="setting-image-item">
+
+                            <a asp-controller="Admin"
+                               asp-action="DeleteImage"
+                               asp-route-id="@image.Id"
+                               class="setting-image-delete">×</a>
+
+                            <img src="@image.ImgPath" alt="Зображення банера" />
+
+                        </div>
+                    }
+
+                </div>
+
             </div>
 
-            <div class="images-container">
-                    <label class="images-title">Фото на сторінці</label>
-
-                    <div class="images-gallery">
-                        @foreach (var image in Model.Images)
-                        {
-                            <div class="image-card">
-                            <a asp-controller="Admin" asp-action="DeleteImage" method="post" asp-route-id="@image.Id" type="button" class="image-delete-btn">×</a>
-
-                                <img src="@image.ImgPath" alt="Зображення банера">
-                            </div>
-                        }
-                    </div>
-            </div>
         </section>
 
-        <!-- =========================
-         ТЕХНІЧНІ ХАРАКТЕРИСТИКИ
-    ========================== -->
+        <!-- Контактна інформація -->
+        <section class="setting-section">
 
-        <section class="product-section ">
-
-            <div class="section-header">
-
-                <h3>
-                    Додаткова інформація
-                </h3>
+            <div class="setting-section-header">
+                <h3 class="setting-heading">Контактна інформація</h3>
 
                 <button type="button"
-                        class="add-button"
+                        class="setting-add-button"
                         id="addSpecification">
-
                     + Додати
-
                 </button>
-
             </div>
 
-
-            <div id="specificationsContainer">
-
-            </div>
+            <div id="specificationsContainer"></div>
 
         </section>
-        <!-- Why We -->
-        <section class="product-section ">
 
-            <div class="section-header">
+        <!-- Чому ми -->
+        <section class="setting-section">
 
-                <h3>
-                    Чому ми ?
-                </h3>
+            <div class="setting-section-header">
+                <h3 class="setting-heading">Чому ми?</h3>
 
                 <button type="button"
-                        class="add-button"
+                        class="setting-add-button"
                         id="addSpecificationForWWS">
-
                     + Додати
-
                 </button>
-
             </div>
 
+            <div id="specificationsContainerForWWS"></div>
 
-            <div id="specificationsContainerForWWS">
+        </section>
+
+        <!-- Соціальні мережі -->
+        <section class="setting-section">
+
+            <h3 class="setting-heading">Соціальні мережі</h3>
+
+            <div class="setting-social-grid">
+
+                <div class="setting-field">
+                    <label for="socialFacebook">Facebook</label>
+                    <input type="text" id="socialFacebook" asp-for="SocialFacebook" />
+                </div>
+
+                <div class="setting-field">
+                    <label for="socialInstagram">Instagram</label>
+                    <input type="text" id="socialInstagram" asp-for="SocialInstagram" />
+                </div>
+
+                <div class="setting-field">
+                    <label for="socialTelegram">Telegram</label>
+                    <input type="text" id="socialTelegram" asp-for="SocialTelegram" />
+                </div>
+
+                <div class="setting-field">
+                    <label for="socialYouTube">YouTube</label>
+                    <input type="text" id="socialYouTube" asp-for="SocialYouTube" />
+                </div>
+
+                <div class="setting-field">
+                    <label for="socialTikTok">TikTok</label>
+                    <input type="text" id="socialTikTok" asp-for="SocialTikTok" />
+                </div>
+
+                <div class="setting-field">
+                    <label for="socialWhatsApp">WhatsApp</label>
+                    <input type="text" id="socialWhatsApp" asp-for="SocialWhatsApp" />
+                </div>
+
+                <div class="setting-field">
+                    <label for="socialViber">Viber</label>
+                    <input type="text" id="socialViber" asp-for="SocialViber" />
+                </div>
 
             </div>
 
         </section>
 
-        <section class="product-section">
-       
-                <h3>Соціальна мережа</h3>
+        <!-- Кнопки -->
+        <div class="setting-actions">
 
-
-                <div class="product-field">
-                    <label for="productName">
-                        Facebook
-                    </label>
-
-                    <input type="text"
-                           id="productName"
-                   value="@Model.SocialFacebook" asp-for="SocialFacebook" />
-                </div>
-
-                <div class="product-field">
-                    <label for="productName">
-                        Instagram
-                    </label>
-
-                    <input type="text"
-                           id="productName"
-                   value="@Model.SocialInstagram" asp-for="SocialInstagram">
-                </div>
-
-                <div class="product-field">
-                    <label for="productName">
-                        Telegram
-                    </label>
-
-                    <input type="text"
-                           id="productName"
-                       value="@Model.SocialTelegram" asp-for="SocialTelegram" />
-                </div>
-
-                <div class="product-field">
-                    <label for="productName">
-                        Youtube
-                    </label>
-
-                    <input type="text"
-                           id="productName"
-                       value="@Model.SocialYouTube" asp-for="SocialYouTube" />
-                </div>
-                
-                <div class="product-field">
-                    <label for="productName">
-                        Tiktok
-                    </label>
-
-                    <input type="text"
-                           id="productName"
-                       value="@Model.SocialTikTok" asp-for="SocialTikTok" />
-                </div>
-                
-                <div class="product-field">
-                    <label for="productName">
-                        WhatsApp
-                    </label>
-
-                    <input type="text"
-                           id="productName"
-                       value="@Model.SocialWhatsApp" asp-for="SocialWhatsApp" />
-                </div>
-
-                 <div class="product-field">
-                    <label for="productName">
-                        Viber
-                    </label>
-
-                    <input type="text"
-                           id="productName"
-                       value="@Model.SocialViber" asp-for="SocialViber" />
-                </div>
-
-        </section>
-
-
-
-        <div class="product-actions">
-
-            <button type="submit"
-                    class="save-button">
-
+            <button type="submit" class="setting-save-button">
                 <span>▣</span>
                 Зберегти налаштування
-
             </button>
 
-
-            <button type="button" asp-route-id="@Model."
-                    class="cancel-button">
-
+            <button type="button"
+                    class="setting-cancel-button"
+                    onclick="history.back()">
                 Скасувати
-
             </button>
-
-
 
         </div>
 
     </div>
-    </form>
+
+</form>
 
 
 <script>
-    const contacts = @Html.Raw(Json.Serialize(Model.Contacts));
-    const wws = @Html.Raw(Json.Serialize(Model.WhyWes));
+   
+const contacts = @Html.Raw(Json.Serialize(Model.Contacts));
+const wws = @Html.Raw(Json.Serialize(Model.WhyWes));
 
-    let siteind = contacts.length;
-    let siteindfwws = wws.length;
+let siteind = contacts.length;
+let siteindfwws = wws.length;
 
-    const addSpecificationButton = document.getElementById("addSpecification");
-    const specificationsContainer = document.getElementById("specificationsContainer");
+const addSpecificationButton = document.getElementById("addSpecification");
+const specificationsContainer = document.getElementById("specificationsContainer");
 
-    for (let i = 0; i < contacts.length; i++) {
-        const contact = contacts[i];
+// Контакти
+for (let i = 0; i < contacts.length; i++) {
 
-        if (contact.isdeleted === true) {
-            continue;
-        }
+    const contact = contacts[i];
 
-        const specification = document.createElement("div");
-        specification.className = "specification-row";
+    if (contact.isdeleted === true) continue;
 
-        specification.innerHTML = `
-            <section class="product-section">
-                <h3>Контактна інформація</h3>
-                <div class="product-field">
+    const specification = document.createElement("div");
+    specification.className = "setting-dynamic-row";
+
+    specification.innerHTML = `
+        <section class="setting-section setting-inner-section">
+
+            <div class="setting-dynamic-heading">
+                <h4>Контактна інформація</h4>
+                <a href="/Admin/DeleteContacts/${contact.id}"
+                   class="setting-remove-button">×</a>
+            </div>
+
+            <div class="setting-fields">
+
+                <div class="setting-field">
                     <label>Адреса</label>
-                    <input type="text" name="Contacts[${i}].Address" value="${contact.address ?? ''}" required />
+                    <input type="text" name="Contacts[${i}].Address"
+                           value="${contact.address ?? ''}" required />
                 </div>
-                <div class="product-field">
+
+                <div class="setting-field">
                     <label>Номер телефону</label>
-                    <input type="text" name="Contacts[${i}].PhoneNumber" value="${contact.phoneNumber ?? ''}" required />
+                    <input type="text" name="Contacts[${i}].PhoneNumber"
+                           value="${contact.phoneNumber ?? ''}" required />
                 </div>
-                <div class="product-field">
+
+                <div class="setting-field">
                     <label>Email</label>
-                    <input type="text" name="Contacts[${i}].Email" value="${contact.email ?? ''}" required />
+                    <input type="text" name="Contacts[${i}].Email"
+                           value="${contact.email ?? ''}" required />
                 </div>
-                <div class="product-field">
+
+                <div class="setting-field setting-field-full">
                     <label>Графік роботи</label>
-                    <textarea name="Contacts[${i}].Schedule" class="full-description" required>${contact.schedule ?? ''}</textarea>
+                    <textarea name="Contacts[${i}].Schedule"
+                              class="setting-textarea" required>${contact.schedule ?? ''}</textarea>
                 </div>
-                <a href="/Admin/DeleteContacts/${contact.id}" class="delete-specification">×</a>
-            </section>
-        `;
 
-        specificationsContainer.appendChild(specification);
-    }
+            </div>
+        </section>
+    `;
 
-    addSpecificationButton.addEventListener("click", function () {
-        const specification = document.createElement("div");
-        specification.className = "specification-row";
+    specificationsContainer.appendChild(specification);
+}
 
-        specification.innerHTML = `
-            <section class="product-section">
-                <h3>Контактна інформація</h3>
-                <div class="product-field">
+addSpecificationButton.addEventListener("click", function () {
+
+    const specification = document.createElement("div");
+    specification.className = "setting-dynamic-row";
+
+    specification.innerHTML = `
+        <section class="setting-section setting-inner-section">
+
+            <div class="setting-dynamic-heading">
+                <h4>Контактна інформація</h4>
+                <a href="#" class="setting-remove-button setting-delete-dynamic">×</a>
+            </div>
+
+            <div class="setting-fields">
+
+                <div class="setting-field">
                     <label>Адреса</label>
                     <input type="text" name="Contacts[${siteind}].Address" required />
                 </div>
-                <div class="product-field">
+
+                <div class="setting-field">
                     <label>Номер телефону</label>
                     <input type="text" name="Contacts[${siteind}].PhoneNumber" required />
                 </div>
-                <div class="product-field">
+
+                <div class="setting-field">
                     <label>Email</label>
                     <input type="text" name="Contacts[${siteind}].Email" required />
                 </div>
-                <div class="product-field">
+
+                <div class="setting-field setting-field-full">
                     <label>Графік роботи</label>
-                    <textarea name="Contacts[${siteind}].Schedule" class="full-description" required></textarea>
+                    <textarea name="Contacts[${siteind}].Schedule"
+                              class="setting-textarea" required></textarea>
                 </div>
-                <a href="#" class="delete-specification delete-dynamic-row">×</a>
-            </section>
+
+            </div>
+        </section>
+    `;
+
+    specificationsContainer.appendChild(specification);
+    siteind++;
+});
+
+
+// Чому ми
+const addSpecificationButtonForWWS =
+    document.getElementById("addSpecificationForWWS");
+
+const specificationsContainerForWWS =
+    document.getElementById("specificationsContainerForWWS");
+
+for (let i = 0; i < wws.length; i++) {
+
+    const whyWe = wws[i];
+
+    if (whyWe.isDeleted === true) continue;
+
+    const specification = document.createElement("div");
+    specification.className = "setting-dynamic-row";
+
+    let imageHtml = "";
+
+    if (whyWe.imgPath) {
+        imageHtml = `
+            <img src="${whyWe.imgPath}"
+                 class="setting-preview setting-dynamic-preview" />
         `;
-
-        specificationsContainer.appendChild(specification);
-        siteind++;
-    });
-
-    const addSpecificationButtonForWWS = document.getElementById("addSpecificationForWWS");
-    const specificationsContainerForWWS = document.getElementById("specificationsContainerForWWS");
-
-    for (let i = 0; i < wws.length; i++) {
-        const whyWe = wws[i];
-        if (whyWe.isDeleted === true) {
-            continue;
-        }
-
-        const specification = document.createElement("div");
-        specification.className = "specification-row";
-
-        let imageHtml = "";
-        if (whyWe.imgPath) {
-            imageHtml = `
-                <img src="${whyWe.imgPath}" style="max-width: 200px; max-height: 150px; object-fit: contain; display: block; margin-bottom: 10px;" />
-            `;
-        }
-
-        specification.innerHTML = `
-            <section class="product-section">
-                <h3>Why We</h3>
-                <div class="product-field">
-                    <label>Заголовок</label>
-                    <input type="text" name="WhyWes[${i}].header" value="${whyWe.header ?? ''}" required />
-                </div>
-                <div class="product-field">
-                    <label>Опис</label>
-                    <textarea name="WhyWes[${i}].subheader" class="full-description" required>${whyWe.subheader ?? ''}</textarea>
-                </div>
-                <div class="product-field">
-                    <label>Зображення</label>
-                    ${imageHtml}
-                    <input type="file" name="WhyWes[${i}].MainImage" accept="image/*" />
-                </div>
-                <a href="/Admin/DeleteWW/${whyWe.id}" class="delete-specification">×</a>
-            </section>
-        `;
-
-        specificationsContainerForWWS.appendChild(specification);
     }
 
-    addSpecificationButtonForWWS.addEventListener("click", function () {
-        const specification = document.createElement("div");
-        specification.className = "specification-row";
+    specification.innerHTML = `
+        <section class="setting-section setting-inner-section">
 
-        specification.innerHTML = `
-            <section class="product-section">
-                <h3>Why We</h3>
-                <div class="product-field">
+            <div class="setting-dynamic-heading">
+                <h4>Чому ми?</h4>
+                <a href="/Admin/DeleteWW/${whyWe.id}"
+                   class="setting-remove-button">×</a>
+            </div>
+
+            <div class="setting-fields">
+
+                <div class="setting-field">
                     <label>Заголовок</label>
-                    <input type="text" name="WhyWes[${siteindfwws}].header" required />
+                    <input type="text" name="WhyWes[${i}].header"
+                           value="${whyWe.header ?? ''}" required />
                 </div>
-                <div class="product-field">
+
+                <div class="setting-field setting-field-full">
                     <label>Опис</label>
-                    <textarea name="WhyWes[${siteindfwws}].subheader" class="full-description" required></textarea>
+                    <textarea name="WhyWes[${i}].subheader"
+                              class="setting-textarea" required>${whyWe.subheader ?? ''}</textarea>
                 </div>
-                <div class="product-field">
+
+                <div class="setting-field">
                     <label>Зображення</label>
-                    <input type="file" name="WhyWes[${siteindfwws}].MainImage" accept="image/*" required />
+                    ${imageHtml}
+                    <input type="file" name="WhyWes[${i}].MainImage"
+                           accept="image/*" />
                 </div>
-                <a href="#" class="delete-specification delete-dynamic-row">×</a>
-            </section>
-        `;
 
-        specificationsContainerForWWS.appendChild(specification);
-        siteindfwws++;
-    });
+            </div>
+        </section>
+    `;
 
-    document.addEventListener("click", function (e) {
-        if (e.target.classList.contains("delete-dynamic-row")) {
-            e.preventDefault();
-            const row = e.target.closest(".specification-row");
-            if (row) {
-                row.remove();
-            }
-        }
-    });
+    specificationsContainerForWWS.appendChild(specification);
+}
+
+addSpecificationButtonForWWS.addEventListener("click", function () {
+
+    const specification = document.createElement("div");
+    specification.className = "setting-dynamic-row";
+
+    specification.innerHTML = `
+        <section class="setting-section setting-inner-section">
+
+            <div class="setting-dynamic-heading">
+                <h4>Чому ми?</h4>
+                <a href="#" class="setting-remove-button setting-delete-dynamic">×</a>
+            </div>
+
+            <div class="setting-fields">
+
+                <div class="setting-field">
+                    <label>Заголовок</label>
+                    <input type="text" name="WhyWes[${siteindfwws}].header"
+                           required />
+                </div>
+
+                <div class="setting-field setting-field-full">
+                    <label>Опис</label>
+                    <textarea name="WhyWes[${siteindfwws}].subheader"
+                              class="setting-textarea" required></textarea>
+                </div>
+
+                <div class="setting-field">
+                    <label>Зображення</label>
+                    <input type="file" name="WhyWes[${siteindfwws}].MainImage"
+                           accept="image/*" required />
+                </div>
+
+            </div>
+        </section>
+    `;
+
+    specificationsContainerForWWS.appendChild(specification);
+    siteindfwws++;
+});
+
+
+// Видалення динамічних рядків
+document.addEventListener("click", function (e) {
+
+    if (e.target.classList.contains("setting-delete-dynamic")) {
+
+        e.preventDefault();
+
+        const row = e.target.closest(".setting-dynamic-row");
+
+        if (row) row.remove();
+    }
+});
+
 </script>

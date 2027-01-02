@@ -1846,3 +1846,1008 @@ html {
         font-size: 19px;
     }
 }
+
+
+/* =====================================
+   СТОРІНКА НАЛАШТУВАНЬ
+===================================== */
+
+.setting-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 14px 60px;
+    box-sizing: border-box;
+    color: var(--adm-text);
+    font-family: Arial, sans-serif;
+}
+
+.setting-title {
+    margin: 0 0 25px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--adm-border);
+    color: var(--adm-text);
+    font-size: 24px;
+    font-weight: 600;
+}
+
+
+/* Загальна поява сторінки */
+.setting-page {
+    animation: settingAppear 0.5s ease-out both;
+}
+
+@keyframes settingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовок */
+.setting-title {
+    animation: settingAppear 0.4s ease-out both;
+}
+
+/* Поява секцій */
+.setting-page .setting-section {
+    animation: settingSectionAppear 0.5s ease-out both;
+}
+
+.setting-page .setting-section:nth-of-type(1) {
+    animation-delay: 0.05s;
+}
+
+.setting-page .setting-section:nth-of-type(2) {
+    animation-delay: 0.1s;
+}
+
+.setting-page .setting-section:nth-of-type(3) {
+    animation-delay: 0.15s;
+}
+
+.setting-page .setting-section:nth-of-type(4) {
+    animation-delay: 0.2s;
+}
+
+.setting-page .setting-section:nth-of-type(5) {
+    animation-delay: 0.25s;
+}
+
+@keyframes settingSectionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Кнопки */
+.setting-actions {
+    animation: settingAppear 0.5s ease-out both;
+    animation-delay: 0.3s;
+}
+
+/* Динамічні блоки */
+.setting-dynamic-row {
+    animation: settingAppear 0.4s ease-out both;
+}
+
+/* Підтримка зменшення анімації */
+@media (prefers-reduced-motion: reduce) {
+    .setting-page,
+    .setting-title,
+    .setting-section,
+    .setting-actions,
+    .setting-dynamic-row {
+        animation: none !important;
+    }
+}
+
+
+/* Анімація появи сторінки категорій */
+.product-edit-page {
+    animation: categoryPageAppear 0.5s ease-out both;
+}
+
+@keyframes categoryPageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Поява заголовка */
+.product-edit-title {
+    animation: categoryPageAppear 0.45s ease-out both;
+}
+
+/* Поява блоків */
+.product-edit-page .product-section {
+    animation: categorySectionAppear 0.55s ease-out both;
+}
+
+.product-edit-page .product-section:nth-of-type(2) {
+    animation-delay: 0.1s;
+}
+
+.product-edit-page .specifications-section {
+    animation-delay: 0.18s;
+}
+
+@keyframes categorySectionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Для користувачів, які вимкнули анімацію */
+@media (prefers-reduced-motion: reduce) {
+    .product-edit-page,
+    .product-edit-title,
+    .product-edit-page .product-section {
+        animation: none !important;
+    }
+}
+
+
+/* Плавна поява всієї сторінки */
+.dash {
+    animation: dashAppear 0.5s ease-out both;
+}
+
+@keyframes dashAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовок */
+.dash-title {
+    animation: dashAppear 0.4s ease-out both;
+}
+
+/* Поява карток зі статистикою */
+.dash-stat {
+    opacity: 0;
+    animation: dashCardAppear 0.5s ease-out forwards;
+}
+
+.dash-stat:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.dash-stat:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dash-stat:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes dashCardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Блок швидких дій */
+.dash-panel {
+    opacity: 0;
+    animation: dashCardAppear 0.5s ease-out 0.4s forwards;
+}
+
+/* Поява кнопок швидких дій */
+.dash-action {
+    opacity: 0;
+    animation: dashCardAppear 0.45s ease-out forwards;
+}
+
+.dash-action:nth-child(1) {
+    animation-delay: 0.45s;
+}
+
+.dash-action:nth-child(2) {
+    animation-delay: 0.55s;
+}
+
+.dash-action:nth-child(3) {
+    animation-delay: 0.65s;
+}
+
+.dash-action:nth-child(4) {
+    animation-delay: 0.75s;
+}
+
+/* Вимкнення анімації за потреби */
+@media (prefers-reduced-motion: reduce) {
+    .dash,
+    .dash-title,
+    .dash-stat,
+    .dash-panel,
+    .dash-action {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Плавна поява всієї сторінки */
+.color-settings {
+    animation: colorAppear 0.5s ease-out both;
+}
+
+@keyframes colorAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовок */
+.color-settings h2 {
+    opacity: 0;
+    animation: colorAppear 0.4s ease-out 0.1s forwards;
+}
+
+/* Опис */
+.settings-description {
+    opacity: 0;
+    animation: colorAppear 0.4s ease-out 0.15s forwards;
+}
+
+/* Поява секцій */
+.color-section {
+    opacity: 0;
+    animation: colorSectionAppear 0.5s ease-out forwards;
+}
+
+.color-section:nth-of-type(1) {
+    animation-delay: 0.2s;
+}
+
+.color-section:nth-of-type(2) {
+    animation-delay: 0.3s;
+}
+
+.color-section:nth-of-type(3) {
+    animation-delay: 0.4s;
+}
+
+.color-section:nth-of-type(4) {
+    animation-delay: 0.5s;
+}
+
+@keyframes colorSectionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовки секцій */
+.color-section h3 {
+    animation: colorAppear 0.4s ease-out both;
+}
+
+/* Елементи вибору кольорів */
+.color-item {
+    animation: colorAppear 0.45s ease-out both;
+}
+
+/* Кнопка збереження */
+.save-colors {
+    opacity: 0;
+    animation: colorAppear 0.5s ease-out 0.6s forwards;
+}
+
+/* Вимкнення анімації за потреби */
+@media (prefers-reduced-motion: reduce) {
+    .color-settings,
+    .color-settings h2,
+    .settings-description,
+    .color-section,
+    .color-section h3,
+    .color-item,
+    .save-colors {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Плавна поява всієї сторінки */
+.deleted-data-page {
+    animation: deletedAppear 0.5s ease-out both;
+}
+
+@keyframes deletedAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовок */
+.deleted-data-title {
+    opacity: 0;
+    animation: deletedAppear 0.4s ease-out 0.1s forwards;
+}
+
+/* Опис */
+.deleted-data-subtitle {
+    opacity: 0;
+    animation: deletedAppear 0.4s ease-out 0.15s forwards;
+}
+
+/* Поява секцій */
+.deleted-section {
+    opacity: 0;
+    animation: deletedSectionAppear 0.5s ease-out forwards;
+}
+
+.deleted-section:nth-of-type(1) {
+    animation-delay: 0.2s;
+}
+
+.deleted-section:nth-of-type(2) {
+    animation-delay: 0.3s;
+}
+
+.deleted-section:nth-of-type(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes deletedSectionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовки секцій */
+.deleted-section-header {
+    animation: deletedAppear 0.4s ease-out both;
+}
+
+/* Картки видалених елементів */
+.deleted-item {
+    opacity: 0;
+    animation: deletedItemAppear 0.45s ease-out forwards;
+}
+
+.deleted-item:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.deleted-item:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.deleted-item:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.deleted-item:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.deleted-item:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+@keyframes deletedItemAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Плавна поява кнопок */
+.restore-button {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.restore-button:hover {
+    transform: translateY(-2px);
+}
+
+/* Поява повідомлення про відсутність даних */
+.empty-deleted {
+    animation: deletedAppear 0.45s ease-out both;
+}
+
+/* Вимкнення анімації за потреби */
+@media (prefers-reduced-motion: reduce) {
+    .deleted-data-page,
+    .deleted-data-title,
+    .deleted-data-subtitle,
+    .deleted-section,
+    .deleted-section-header,
+    .deleted-item,
+    .empty-deleted {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+
+    .restore-button {
+        transition: none;
+    }
+}
+
+/* Основна сторінка */
+.ord-page {
+    margin-top: 30px;
+    animation: ordAppear 0.5s ease-out both;
+}
+
+@keyframes ordAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Заголовок */
+.ord-title {
+    opacity: 0;
+    animation: ordAppear 0.4s ease-out 0.1s forwards;
+}
+
+/* Основна картка */
+.ord-card {
+    opacity: 0;
+    animation: ordAppear 0.5s ease-out 0.2s forwards;
+}
+
+/* Заголовок картки */
+.ord-head {
+    opacity: 0;
+    animation: ordAppear 0.4s ease-out 0.3s forwards;
+}
+
+/* Вкладки */
+.ord-tab {
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.ord-tab:hover {
+    transform: translateY(-2px);
+}
+
+/* Плавна поява таблиці */
+.ord-tablewrap {
+    animation: ordTableAppear 0.5s ease-out 0.35s both;
+}
+
+@keyframes ordTableAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Поява рядків таблиці */
+.ord-table tbody tr {
+    opacity: 0;
+    animation: ordRowAppear 0.4s ease-out forwards;
+}
+
+.ord-table tbody tr:nth-child(1) {
+    animation-delay: 0.4s;
+}
+
+.ord-table tbody tr:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.ord-table tbody tr:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.ord-table tbody tr:nth-child(4) {
+    animation-delay: 0.7s;
+}
+
+.ord-table tbody tr:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+@keyframes ordRowAppear {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Кнопки */
+.ord-btn {
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.ord-btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Повідомлення, якщо замовлень немає */
+.ord-empty {
+    animation: ordAppear 0.45s ease-out 0.3s both;
+}
+
+/* Вимкнення анімації */
+@media (prefers-reduced-motion: reduce) {
+    .ord-page,
+    .ord-title,
+    .ord-card,
+    .ord-head,
+    .ord-tablewrap,
+    .ord-table tbody tr,
+    .ord-empty {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+
+    .ord-tab,
+    .ord-btn {
+        transition: none;
+    }
+}
+
+/* =====================================
+   СЕКЦІЇ
+===================================== */
+
+
+
+.setting-section {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 22px;
+    padding: 20px 22px;
+    background-color: var(--adm-section);
+    border-radius: 12px;
+}
+
+.setting-heading {
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--adm-border);
+    color: var(--adm-text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.setting-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.setting-section-header .setting-heading {
+    flex: 1;
+    margin: 0;
+}
+
+/* =====================================
+   РОЗТАШУВАННЯ ПОЛІВ
+===================================== */
+
+.setting-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 22px;
+    row-gap: 16px;
+}
+
+.setting-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+}
+
+.setting-field-full {
+    grid-column: 1 / -1;
+}
+
+.setting-field label {
+    margin-bottom: 7px;
+    color: var(--adm-text);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* =====================================
+   INPUT / TEXTAREA
+===================================== */
+
+.setting-field input,
+.setting-field textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 9px 11px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    outline: none;
+    background-color: var(--adm-card);
+    color: var(--adm-text);
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    transition: border-color 0.15s ease,
+                background-color 0.15s ease;
+}
+
+.setting-field input {
+    height: 38px;
+}
+
+.setting-field textarea {
+    min-height: 95px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.setting-field input:focus,
+.setting-field textarea:focus {
+    border-color: var(--adm-primary);
+    background-color: var(--adm-input-focus);
+}
+
+.setting-field input::placeholder,
+.setting-field textarea::placeholder {
+    color: var(--adm-muted);
+}
+
+/* =====================================
+   ЗАВАНТАЖЕННЯ ФАЙЛІВ
+===================================== */
+
+.setting-field input[type="file"] {
+    height: auto;
+    min-height: 38px;
+    padding: 7px;
+    cursor: pointer;
+}
+
+.setting-field input[type="file"]::file-selector-button {
+    margin-right: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--adm-primary);
+    color: var(--adm-text);
+    cursor: pointer;
+}
+
+/* =====================================
+   ПОПЕРЕДНІЙ ПЕРЕГЛЯД ФОТО
+===================================== */
+
+.setting-preview {
+    display: block;
+    max-width: 100%;
+    margin: 3px 0 12px;
+    object-fit: contain;
+}
+
+.setting-logo-preview {
+    max-width: 180px;
+    max-height: 110px;
+}
+
+.setting-header-preview {
+    max-width: 350px;
+    max-height: 170px;
+}
+
+.setting-dynamic-preview {
+    max-width: 200px;
+    max-height: 150px;
+}
+
+/* =====================================
+   ГАЛЕРЕЯ
+===================================== */
+
+.setting-images {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid var(--adm-border);
+}
+
+.setting-images-title {
+    display: block;
+    margin-bottom: 13px;
+    color: var(--adm-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.setting-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.setting-image-item {
+    position: relative;
+    width: 165px;
+    height: 115px;
+    overflow: hidden;
+    border-radius: 7px;
+    background-color: var(--adm-card);
+}
+
+.setting-image-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.setting-image-delete {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 5px;
+    background-color: rgba(220, 40, 40, 0.9);
+    color: white;
+    font-size: 19px;
+    text-decoration: none;
+}
+
+/* =====================================
+   ДИНАМІЧНІ СЕКЦІЇ
+===================================== */
+
+.setting-dynamic-row {
+    margin-top: 16px;
+}
+
+.setting-inner-section {
+    margin-bottom: 0;
+    padding: 17px;
+    border: 1px solid var(--adm-border);
+    border-radius: 8px;
+}
+
+.setting-dynamic-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--adm-border);
+}
+
+.setting-dynamic-heading h4 {
+    margin: 0;
+    color: var(--adm-text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =====================================
+   КНОПКИ ДОДАВАННЯ
+===================================== */
+
+.setting-add-button {
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 13px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--adm-primary);
+    color: var(--adm-text);
+    font-size: 13px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.setting-add-button:hover {
+    opacity: 0.85;
+}
+
+/* =====================================
+   ВИДАЛЕННЯ
+===================================== */
+
+.setting-remove-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background-color: var(--adm-primary);
+    color: var(--adm-text);
+    font-size: 21px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* =====================================
+   СОЦІАЛЬНІ МЕРЕЖІ
+===================================== */
+
+.setting-social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 22px;
+}
+
+/* =====================================
+   НИЖНІ КНОПКИ
+===================================== */
+
+.setting-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid var(--adm-border);
+}
+
+.setting-save-button,
+.setting-cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 39px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--adm-primary);
+    color: var(--adm-text);
+    font-size: 13px;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.setting-save-button:hover,
+.setting-cancel-button:hover {
+    opacity: 0.85;
+}
+
+/* =====================================
+   АДАПТИВНІСТЬ
+===================================== */
+
+@media (max-width: 700px) {
+
+    .setting-page {
+        padding: 18px 10px 40px;
+    }
+
+    .setting-title {
+        font-size: 21px;
+    }
+
+    .setting-section {
+        padding: 16px 13px;
+        margin-bottom: 15px;
+    }
+
+    .setting-fields,
+    .setting-social-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .setting-field-full {
+        grid-column: auto;
+    }
+
+    .setting-section-header {
+        gap: 10px;
+    }
+
+    .setting-heading {
+        font-size: 15px;
+    }
+
+    .setting-image-item {
+        width: calc(50% - 6px);
+        height: 110px;
+    }
+
+    .setting-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .setting-save-button,
+    .setting-cancel-button {
+        width: 100%;
+    }
+
+    .setting-inner-section {
+        padding: 13px;
+    }
+}
