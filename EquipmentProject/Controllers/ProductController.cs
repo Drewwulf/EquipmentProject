@@ -25,71 +25,54 @@ namespace EquipmentProject.Controllers
             _environment = environment;
         }
 
-        public IActionResult Index()
+        [HttpGet]
+       
+        public IActionResult AllProducts()
         {
-            return View();
+            var products = _context.Products
+                .Where(p => !p.IsDeleted)
+                .OrderByDescending(p => p.Id)
+                .ToList();
+
+            return View(products);
         }
+
         public IActionResult AddProduct()
-        {
+{
+    var p = _context.Products
+        .Where(x => !x.IsDeleted)
+        .FirstOrDefault();
 
-           
+    var model = new ProductViewModel
+    {
+        ProductName = p?.ProductName ?? "",
+        Articul = p?.Articul ?? 0,
+        Price = p?.Price ?? 0,
+        ShortDescription = p?.ShortDescription ?? "",
+        FullDescription = p?.FullDescription ?? "",
 
-                var p  = _context.Products.ToList().FirstOrDefault();
-            if (p == null)
-            {
-                var siteconf = new Product
-                {
-                    ProductName = "",
-                    Articul = 123,
-                    Price = 123,
-                    ShortDescription = "",
-                    FullDescription = "",
+        IsNew = p?.IsNew ?? false,
+        IsRecomended = p?.IsRecomended ?? false,
+        IsDeleted = false,
 
-                    IsNew = false,
-                    IsRecomended = false,
-                    IsDeleted = false,
+        ImgPath = p?.ImgPath ?? "",
+        View = "Home",
 
-                    ImgPath = "12w3",
+        TechnicalCharacteristics = p?.TechnicalCharacteristics,
 
-                    
-                };
+        Categories = _context.Categories
+            .Where(x => !x.IsDeleted)
+            .ToList(),
 
-                _context.Products.Add(siteconf);
-                _context.SaveChanges();
+        Products = _context.Products
+            .Where(x => !x.IsDeleted)
+            .OrderByDescending(x => x.Id)
+            .Take(10)
+            .ToList()
+    };
 
-
-                return RedirectToAction("AddProduct");
-            }
-            var model = new ProductViewModel
-            {
-                ProductName = p.ProductName,
-                Articul = p.Articul,
-                Price = p.Price,
-                ShortDescription = p.ShortDescription,
-                FullDescription = p.FullDescription,
-
-                IsNew = p.IsNew,
-                IsRecomended = p.IsRecomended,
-                IsDeleted = p.IsDeleted,
-
-                ImgPath = p.ImgPath,
-                View = "Home",
-
-                TechnicalCharacteristics = p.TechnicalCharacteristics
-                ,
-                Categories = _context.Categories.Where(x => !x.IsDeleted).ToList()
-                ,
-                        Products = _context.Products
-                        .Where(x => !x.IsDeleted)
-                        .Take(10)
-                        .ToList()
-
-
-            };
-
-
-            return View(model);
-        }
+    return View(model);
+}
         [HttpPost]
         public async Task<IActionResult> StartProduct(ProductViewModel Model)
         {
@@ -217,7 +200,7 @@ namespace EquipmentProject.Controllers
             var product = _context.Products.Where(p => p.Id == id).FirstOrDefault();
             product.IsDeleted = true;
             _context.SaveChanges();
-            return RedirectToAction("Edit", new { id = product.Id });
+            return RedirectToAction("AddProduct");
         }
 
         [HttpPost]
