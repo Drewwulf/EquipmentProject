@@ -1,15 +1,9 @@
-﻿
-@model EquipmentProject.Models.ViewModels.CategoryViewModel
+﻿@model EquipmentProject.Models.ViewModels.CategoryViewModel
 
 @{
     ViewData["Title"] = "Категорії";
 
-    bool editMode = false;
-    if (Model.View == "Edit"){
-        editMode = true;
-    }else{
-        editMode = false;
-    }
+    bool editMode = Model.View == "Edit";
 }
 
 <div class="product-edit-page">
@@ -21,25 +15,26 @@
     <section class="product-section">
         <form asp-controller="Category"
               asp-action="@(editMode ? "Edit" : "Create")"
-             
               method="post"
               enctype="multipart/form-data">
 
             <input type="hidden" asp-for="Id" />
             <input type="hidden" asp-for="SubcategoryId" />
             <input type="hidden" asp-for="ImgPath" />
-            <input type="hidden" asp-for="View"/>
+            <input type="hidden" asp-for="View" />
 
             <section class="product-section">
 
                 <h3>Основна інформація</h3>
-                <!-- Назва -->
+
                 <div class="product-field">
                     <label for="productName">Назва *</label>
-                    <input type="text" id="productName" asp-for="@Model.ProductName" required />
+                    <input type="text"
+                           id="productName"
+                           asp-for="ProductName"
+                           required />
                 </div>
 
-                <!-- Опис -->
                 <div class="product-field">
                     <label for="description">Опис</label>
                     <textarea id="description"
@@ -48,21 +43,23 @@
                               placeholder="Детальний опис підкатегорії"></textarea>
                 </div>
 
-                 <!-- Зображення -->
                 <div class="product-field">
                     <label>Зображення</label>
 
                     @if (!string.IsNullOrEmpty(Model.ImgPath))
                     {
                         <div class="current-image">
-                            <img src="@Model.ImgPath" alt="@Model.ProductName" width="200" />
+                            <img src="@Model.ImgPath"
+                                 alt="@Model.ProductName"
+                                 width="200" />
                         </div>
-                        }else
-                        {
+                    }
+                    else
+                    {
                         <div class="current-image">
                             <img alt="@Model.ProductName" width="200" />
                         </div>
-                        }
+                    }
 
                     <label for="mainImage" class="outline-button">
                         <span>↥</span> Завантажити
@@ -74,36 +71,66 @@
                            accept="image/*"
                            hidden
                            required="@(!editMode)" />
-                </div> 
-
-                <!-- Порядок -->
-                <div class="product-field">
-                    <label for="order">Порядок</label>
-                    <input type="number" id="order" asp-for="Order" required />
                 </div>
 
-                <!-- Кнопки -->
+                <div class="product-field">
+                    <label for="order">Порядок</label>
+                    <input type="number"
+                           id="order"
+                           asp-for="Order"
+                           required />
+                </div>
+
                 <div class="product-actions">
+
                     <button type="submit" class="save-button">
                         <span>▣</span> Зберегти категорію
                     </button>
 
                     @if (editMode)
                     {
-                        <a asp-controller="Category" asp-action="Index" class="cancel-button">
+                        <a asp-controller="Category"
+                           asp-action="Index"
+                           class="cancel-button">
                             Скасувати
                         </a>
                     }
+
                 </div>
 
             </section>
 
         </form>
     </section>
+
+    <!-- СПИСОК КАТЕГОРІЙ -->
+
     <section class="product-section specifications-section">
 
-        <div class="section-header">
+        <div class="section-header category-search-header">
+
             <h3>Категорії</h3>
+
+            <!-- ПОШУК -->
+            <div class="category-search-box">
+
+                <span class="category-search-icon">⌕</span>
+
+                <input type="search"
+                       id="categorySearch"
+                       class="category-search-input"
+                       placeholder="Пошук категорій..."
+                       autocomplete="off" />
+
+                <button type="button"
+                        id="clearCategorySearch"
+                        class="category-search-clear"
+                        aria-label="Очистити пошук">
+                    ×
+                </button>
+
+            </div>
+
         </div>
 
         <div id="categoriesContainer">
@@ -115,7 +142,7 @@
                     .Where(x => !x.IsDeleted)
                     .OrderBy(x => x.Order))
                 {
-                    <div class="specification-row">
+                    <div class="specification-row category-search-item">
 
                         <!-- Назва -->
                         <h3 class="specification-input">
@@ -158,6 +185,10 @@
 
                     </div>
                 }
+
+                <p id="categorySearchEmpty" class="category-search-empty" style="display:none;">
+                    Категорій за вашим запитом не знайдено.
+                </p>
             }
             else
             {
@@ -171,3 +202,64 @@
     </section>
 
 </div>
+
+
+<!-- ПОШУК КАТЕГОРІЙ -->
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const searchInput = document.getElementById("categorySearch");
+        const clearButton = document.getElementById("clearCategorySearch");
+        const categories = document.querySelectorAll(".category-search-item");
+        const emptyMessage = document.getElementById("categorySearchEmpty");
+
+        if (!searchInput) return;
+
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .trim()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function searchCategories() {
+
+            const searchValue = normalizeText(searchInput.value);
+            let visibleCount = 0;
+
+            categories.forEach(function (category) {
+
+                const categoryText = normalizeText(category.textContent);
+
+                const matches = categoryText.includes(searchValue);
+
+                category.style.display = matches ? "" : "none";
+
+                if (matches) {
+                    visibleCount++;
+                }
+            });
+
+            if (emptyMessage) {
+                emptyMessage.style.display =
+                    visibleCount === 0 && categories.length > 0
+                        ? "block"
+                        : "none";
+            }
+
+            clearButton.style.display =
+                searchInput.value.length > 0 ? "flex" : "none";
+        }
+
+        searchInput.addEventListener("input", searchCategories);
+
+        clearButton.addEventListener("click", function () {
+            searchInput.value = "";
+            searchCategories();
+            searchInput.focus();
+        });
+
+        searchCategories();
+    });
+</script>
