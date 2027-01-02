@@ -24,44 +24,55 @@
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
     <header>
-        <aside class="admin-sidebar" id="adminSidebar"> <!-- Logo --> 
-            <div class="sidebar-header">
-                
-                <div class="sidebar-logo"> 
-                    <img src="/lib/developer_board_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
-                </div>  <span>Адмін-панель</span>
-            </div> <!-- Navigation --> 
-            
-            <nav class="sidebar-menu"> 
-                <a asp-controller="Dashboard" asp-action="Index" class="sidebar-link"> 
-                    <img src="/lib/dashboard_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" /> <span>Дашборд</span>
-                </a> 
-                <a asp-controller="Category" asp-action="Index" class="sidebar-link"> 
-                    <img src="/lib/category_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" /> <span>Категорії</span>
-                </a> 
-                <a asp-controller="SubCategory" asp-action="Index" class="sidebar-link active"> 
-                    <img src="/lib/arrow_split_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" /> <span>Підкатегорії</span>
-                </a> 
-                <a asp-controller="Product" asp-action="AddProduct" class="sidebar-link"> 
-                    <img src="/lib/package_2_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" /> <span>Товари</span> 
-                </a> 
-                <a asp-controller="Admin" asp-action="ColorSettings" class="sidebar-link"> 
-                    <img src="/lib/palette_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" /> <span>Налаштування кольорів</span>
-                </a>
-                <a asp-controller="Admin" asp-action="SiteSettings" class="sidebar-link"> 
-                    <img src="/lib/settings_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" /> <span>Налаштування сайту</span>
-                </a> 
-                <a asp-controller="Admin" asp-action="DeletedData" class="sidebar-link">
-                    <img src="/lib/restore_from_trash_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
-                    <span>Видалені дані</span>
-                </a>
+		<aside class="admin-sidebar" id="adminSidebar">
+			<!-- Logo -->
+			<div class="sidebar-header">
+
+				<div class="sidebar-logo">
+					<img src="/lib/developer_board_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
+				</div>
+				<span>Адмін-панель</span>
+			</div>
+			<!-- Navigation -->
+
+			<nav class="sidebar-menu">
+				<a asp-controller="Dashboard" asp-action="Index" class="sidebar-link">
+					<img src="/lib/dashboard_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
+					<span>Дашборд</span>
+				</a>
+				<a asp-controller="Category" asp-action="Index" class="sidebar-link">
+					<img src="/lib/category_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
+					<span>Категорії</span>
+				</a>
+				<a asp-controller="SubCategory" asp-action="Index" class="sidebar-link active">
+					<img src="/lib/arrow_split_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
+					<span>Підкатегорії</span>
+				</a>
+				<a asp-controller="Product" asp-action="AddProduct" class="sidebar-link">
+					<img src="/lib/package_2_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
+					<span>Товари</span>
+				</a>
+				<a asp-controller="Admin" asp-action="ColorSettings" class="sidebar-link">
+					<img src="/lib/palette_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
+					<span>Налаштування кольорів</span>
+				</a>
+				<a asp-controller="Admin" asp-action="SiteSettings" class="sidebar-link">
+					<img src="/lib/settings_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
+					<span>Налаштування сайту</span>
+				</a>
+				<a asp-controller="Admin" asp-action="DeletedData" class="sidebar-link">
+					<img src="/lib/restore_from_trash_24dp_FFFFFF_FILL0_wght400_GRAD0_opsz24.png" />
+					<span>Видалені дані</span>
+				</a>
 				<a asp-controller="ConsultationOrders" asp-action="Index" class="sidebar-link">
 					<img style="filter: invert(0);" src="/lib/orders_24dp_FFFFF_FILL0_wght400_GRAD0_opsz24.png"  />
 					<span>Замовлення</span>
 				</a>
 
 
-			</nav> <!-- Bottom --> 
+			</nav>
+			<!-- Bottom -->
+		
             <form class="sidebar-link-form" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
             <div class="sidebar-bottom">
                 

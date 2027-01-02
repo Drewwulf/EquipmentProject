@@ -32,6 +32,97 @@
         filter: invert(1);
     }
 
+    /* Виїзд бокового меню зліва */
+.admin-sidebar {
+    animation: sidebarSlideIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes sidebarSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Плавна поява логотипа */
+.sidebar-header {
+    opacity: 0;
+    animation: sidebarContentAppear 0.4s ease-out 0.3s forwards;
+}
+
+/* Поява пунктів меню */
+.sidebar-link {
+    opacity: 0;
+    animation: sidebarContentAppear 0.4s ease-out forwards;
+}
+
+.sidebar-menu .sidebar-link:nth-child(1) {
+    animation-delay: 0.25s;
+}
+
+.sidebar-menu .sidebar-link:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+.sidebar-menu .sidebar-link:nth-child(3) {
+    animation-delay: 0.35s;
+}
+
+.sidebar-menu .sidebar-link:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.sidebar-menu .sidebar-link:nth-child(5) {
+    animation-delay: 0.45s;
+}
+
+.sidebar-menu .sidebar-link:nth-child(6) {
+    animation-delay: 0.5s;
+}
+
+.sidebar-menu .sidebar-link:nth-child(7) {
+    animation-delay: 0.55s;
+}
+
+.sidebar-menu .sidebar-link:nth-child(8) {
+    animation-delay: 0.6s;
+}
+
+/* Поява кнопки виходу */
+.sidebar-bottom {
+    opacity: 0;
+    animation: sidebarContentAppear 0.4s ease-out 0.65s forwards;
+}
+
+@keyframes sidebarContentAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Вимкнення анімації */
+@media (prefers-reduced-motion: reduce) {
+    .admin-sidebar,
+    .sidebar-header,
+    .sidebar-link,
+    .sidebar-bottom {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+}
+
 .sidebar-menu {
     padding: 20px 15px;
     display: flex;

@@ -427,4 +427,33 @@
                 showSlide(0);
                 restartTimer();
             });
+
+           // АНІМАЦІЯ ПОЯВИ ЕЛЕМЕНТІВ
+
+const animatedElements = document.querySelectorAll(
+    ".hero-section, .popular-categories, .new-products-section, .why-us-section, .category-card, .product-card, .why-us-item"
+);
+
+document.documentElement.classList.add("animation-ready");
+
+const animationObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("show");
+
+            animationObserver.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.1
+});
+
+animatedElements.forEach(element => {
+    animationObserver.observe(element);
+});
         </script>

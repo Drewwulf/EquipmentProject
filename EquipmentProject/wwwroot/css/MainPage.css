@@ -27,6 +27,65 @@
 }
 
 
+/* Плавна поява всієї сторінки */
+body {
+    animation: pageAppear 0.5s ease-out both;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Поява основного вмісту */
+main {
+    animation: contentAppear 0.6s ease-out both;
+    animation-delay: 0.05s;
+}
+
+@keyframes contentAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Поява зображень */
+img {
+    animation: imageAppear 0.5s ease-out both;
+    animation-delay: 0.05s;
+}
+
+@keyframes imageAppear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Відключення анімації за потреби */
+@media (prefers-reduced-motion: reduce) {
+    body, main, img {
+        animation: none !important;
+    }
+}
+
+
 .hero-content {
     display: flex;
     align-items: center;
